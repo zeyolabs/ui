@@ -18,6 +18,8 @@
 		"cf-deploy": "pnpm cf-typegen && pnpm build && pnpm wrangler deploy"
 	},
 	"devDependencies": {
+		"@fontsource-variable/geist": "5.3.0",
+		"@fontsource-variable/geist-mono": "5.3.0",
 		"@sveltejs/adapter-cloudflare": "9.0.0",
 		"@sveltejs/kit": "3.4.0",
 		"@sveltejs/load-config": "0.2.3",

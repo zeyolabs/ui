@@ -38,8 +38,6 @@
 	--control-h-sm: 28px;
 	--control-h-lg: 48px;
 
-	--font-sans: ui-sans-serif, system-ui, sans-serif;
-
 	/* Status colours for badges (a pill tinted from the colour). Apps may map them to their brand. */
 	--badge-error: #dc2626;
 	--badge-info: #2563eb;
