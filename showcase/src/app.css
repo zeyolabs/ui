@@ -5,7 +5,14 @@
 @import '@zeyolabs/ui/spacing.css';
 @import '@zeyolabs/ui/tokens.css';
 @import '@zeyolabs/ui/base.css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 
 @source "../node_modules/@zeyolabs/ui";
+
+@theme inline {
+	--font-sans: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
 @custom-variant dark (&:is(.dark *));
