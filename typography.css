@@ -6,14 +6,10 @@
    duplicates or drifts from another. A component's own
    scoped <style> block (higher specificity than these unscoped tag selectors) still
    wins for any heading that needs a bespoke size — this scale is only the default.
-   Fonts are the app's: it self-hosts them and sets --font-sans and --font-mono; headings use
-   --font-sans unless it also sets --font-heading. */
+   Fonts are the app's: it self-hosts them and sets --font-sans, --font-mono and --font-heading
+   (unset, headings inherit the body font). */
 @theme {
 	--text-base: 13px;
-}
-
-@theme inline {
-	--font-heading: var(--font-sans);
 }
 
 @layer base {
