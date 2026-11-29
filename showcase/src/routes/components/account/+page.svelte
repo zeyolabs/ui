@@ -13,6 +13,7 @@
 		next: '/',
 		sent: false,
 		token: null,
+		turnstileAction: 'sign-in',
 		turnstileSiteKey: null,
 	};
 	const day = 24 * 60 * 60 * 1000;

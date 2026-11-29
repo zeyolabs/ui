@@ -96,7 +96,11 @@
 				value={data.accessEmail ?? ''}
 			/>
 			{#if data.turnstileSiteKey}
-				<Turnstile onToken={(token) => (turnstileToken = token)} siteKey={data.turnstileSiteKey} />
+				<Turnstile
+					action={data.turnstileAction}
+					onToken={(token) => (turnstileToken = token)}
+					siteKey={data.turnstileSiteKey}
+				/>
 				<input name="turnstileToken" type="hidden" value={turnstileToken} />
 			{/if}
 			<button

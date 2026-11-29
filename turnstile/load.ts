@@ -4,6 +4,8 @@ export type TurnstileApi = {
 	render(
 		container: HTMLElement,
 		options: {
+			/** Which form this is. The server rejects a token solved for another action. */
+			action: string;
 			callback: (token: string) => void;
 			/** Return true to mark the error handled, so Turnstile doesn't throw it. */
 			'error-callback': (code: string) => boolean;

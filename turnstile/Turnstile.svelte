@@ -4,17 +4,20 @@
 	import { loadTurnstile } from './load';
 
 	/**
-	 * Cloudflare Turnstile, rendered explicitly once its script has loaded. `onToken` gets each
+	 * Cloudflare Turnstile, rendered explicitly once its script has loaded. `action` names the form
+	 * (letters, digits, `_` and `-`, up to 32) and the server check must use the same one. `onToken` gets each
 	 * solved token; an expired or timed-out challenge resets itself. Bind `reset` to start over
 	 * after the token is spent. If the script never loads, nothing renders and the server-side
 	 * check rejects the form.
 	 */
 	let {
+		action,
 		onToken,
 		reset = $bindable(),
 		siteKey,
 		theme = 'auto',
 	}: {
+		action: string;
 		onToken: (token: string) => void;
 		reset?: () => void;
 		siteKey: string;
@@ -33,6 +36,7 @@
 				if (widgetId) turnstile.reset(widgetId);
 			};
 			widgetId = turnstile.render(container, {
+				action,
 				callback: (token) => onToken(token),
 				// Without it Turnstile throws each failed challenge (e.g. 600010 from a bot or a
 				// locked-down browser) as an uncaught error; it retries by itself and the widget
