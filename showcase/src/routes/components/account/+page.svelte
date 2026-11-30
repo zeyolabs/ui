@@ -9,10 +9,9 @@
 
 	const login = {
 		accessEmail: null,
+		codeSent: false,
 		error: null,
 		next: '/',
-		sent: false,
-		token: null,
 		turnstileAction: 'sign-in',
 		turnstileSiteKey: null,
 	};
@@ -41,13 +40,13 @@
 
 <ShowcaseSection
 	code={`<AuthCard title="Example Shop admin" accent>
-	<SignIn {data} intro="Sign in with a passkey or an email link." />
+	<SignIn {data} intro="Sign in with a passkey or an emailed code." />
 </AuthCard>`}
-	description="Passkey where the browser has one, else an emailed link. Errors and the link's 'finish signing in' step come from the load."
+	description="Passkey where the browser has one, else an emailed code. Errors and the code step come from the load."
 	title="Sign in"
 >
 	<AuthCard accent title="Example Shop admin">
-		<SignIn data={login} intro="Sign in with a passkey or an email link." />
+		<SignIn data={login} intro="Sign in with a passkey or an emailed code." />
 	</AuthCard>
 </ShowcaseSection>
 

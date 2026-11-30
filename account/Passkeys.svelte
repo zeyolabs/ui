@@ -62,7 +62,7 @@
 <Card gap="sm" padding="md">
 	<Title level={2} size="xs">{title}</Title>
 	<Text color="secondary" size="sm">
-		Sign in with your fingerprint, face or device PIN instead of an email link.
+		Sign in with your fingerprint, face or device PIN instead of an emailed code.
 	</Text>
 
 	{#if passkeys.length}
