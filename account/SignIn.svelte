@@ -17,7 +17,7 @@
 
 	/**
 	 * Passwordless sign-in (`@zeyolabs/kit/auth`): a passkey where the browser supports one, else
-	 * an emailed link, and the "finish signing in" step a link lands on. `data` is the page's
+	 * an emailed code, and the step where the code is entered. `data` is the page's
 	 * `AuthLoads.login` result. Put it in an `AuthCard`, or under a page title.
 	 */
 	let {
@@ -62,15 +62,21 @@
 		<AuthAlert>{data.error}</AuthAlert>
 	{/if}
 
-	{#if data.token}
-		<Text color="secondary">Finish signing in on this device.</Text>
-		<form action="/auth/verify" method="post">
-			<input name="token" type="hidden" value={data.token} />
+	{#if data.codeSent}
+		<Text>If that email may sign in, a code is on its way. It works once, for 10 minutes.</Text>
+		<form action="/auth/code/verify" method="post">
 			<input name="next" type="hidden" value={data.next} />
+			<label for="sign-in-code"><Span bold>Code</Span></label>
+			<Input
+				id="sign-in-code"
+				name="code"
+				autocapitalize="characters"
+				autocomplete="one-time-code"
+				maxlength={6}
+				required
+			/>
 			<button class="btn default" type="submit">Sign in</button>
 		</form>
-	{:else if data.sent}
-		<Text>If that email may sign in, a link is on its way. It works once, for 15 minutes.</Text>
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the page this sits on -->
 		<a href={page.url.pathname}><Span>Use a different email</Span></a>
 	{:else}
@@ -84,7 +90,7 @@
 			<Divider label="or" />
 		{/if}
 
-		<form action="/auth/email" method="post">
+		<form action="/auth/code" method="post">
 			<input name="next" type="hidden" value={data.next} />
 			<label for="sign-in-email"><Span bold>Email</Span></label>
 			<Input
@@ -108,7 +114,7 @@
 				disabled={Boolean(data.turnstileSiteKey) && !turnstileToken}
 				type="submit"
 			>
-				Email me a sign-in link
+				Email me a code
 			</button>
 		</form>
 	{/if}
