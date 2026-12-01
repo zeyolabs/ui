@@ -2,7 +2,7 @@ packages:
   - showcase
 
 overrides:
-  sharp: 0.35.5
+  sharp: 0.35.6
   undici: 8.13.1
 
 allowBuilds:
