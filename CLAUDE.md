@@ -15,5 +15,5 @@
 - Async Svelte: components may `await` in markup; `svelte.config.js` at the root exists only so
   svelte-check and editors compile them with `experimental.async`.
 - Dependency versions are exact; `svelte`, `@sveltejs/kit` and `@zeyolabs/kit` are peers.
-- Merging to `main` publishes a new `YYYY.M.N` version automatically (see README). Never tag or
-  publish by hand.
+- A release is a `vYYYY.M.N` tag on `main` (see README): merging publishes nothing. Never publish by
+  hand, and only tag when the user asks.
