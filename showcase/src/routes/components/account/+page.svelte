@@ -51,6 +51,16 @@
 </ShowcaseSection>
 
 <ShowcaseSection
+	code={`<SignIn data={{ ...data, codeSent: true }} />`}
+	description="After the email form, the code step: one field drawn as six boxes, so paste and autofill from the email work. It submits itself when the last character lands."
+	title="Sign in: code"
+>
+	<AuthCard accent title="Example Shop admin">
+		<SignIn data={{ ...login, codeSent: true }} />
+	</AuthCard>
+</ShowcaseSection>
+
+<ShowcaseSection
 	code={`<InviteAccept {data} accent />`}
 	description="Who is invited to which account, or why the invitation can't be accepted."
 	title="Invitation"

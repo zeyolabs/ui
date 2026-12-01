@@ -8,6 +8,7 @@
 	import { onMount } from 'svelte';
 
 	import Button from '../form/Button.svelte';
+	import CodeInput from '../form/primitives/CodeInput.svelte';
 	import Input from '../form/primitives/Input.svelte';
 	import Divider from '../layout/Divider.svelte';
 	import Span from '../text/Span.svelte';
@@ -38,6 +39,8 @@
 	// With Turnstile on (`data.turnstileSiteKey`), the email form waits for a solved token.
 	let turnstileToken = $state('');
 
+	let codeForm = $state<HTMLFormElement>();
+
 	let passkeyError = $state<null | string>(null);
 	let busy = $state(false);
 
@@ -64,15 +67,13 @@
 
 	{#if data.codeSent}
 		<Text>If that email may sign in, a code is on its way. It works once, for 10 minutes.</Text>
-		<form action="/auth/code/verify" method="post">
+		<form bind:this={codeForm} action="/auth/code/verify" method="post">
 			<input name="next" type="hidden" value={data.next} />
 			<label for="sign-in-code"><Span bold>Code</Span></label>
-			<Input
+			<CodeInput
 				id="sign-in-code"
 				name="code"
-				autocapitalize="characters"
-				autocomplete="one-time-code"
-				maxlength={6}
+				oncomplete={() => codeForm?.requestSubmit()}
 				required
 			/>
 			<button class="btn default" type="submit">Sign in</button>
