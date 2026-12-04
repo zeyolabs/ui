@@ -1,12 +1,11 @@
 <script lang="ts">
-	import type { AuthLoads } from '@zeyolabs/kit/auth/loads';
-
 	import { invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import KeyRound from '@lucide/svelte/icons/key-round';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
-	import { PasskeyClient, PasskeyClientError } from '@zeyolabs/kit/auth/sessions/passkeys/client';
 	import { onMount } from 'svelte';
+
+	import type { PasskeysData } from './types';
 
 	import Card from '../card/Card.svelte';
 	import Button from '../form/Button.svelte';
@@ -15,17 +14,18 @@
 	import Text from '../text/Text.svelte';
 	import Title from '../text/Title.svelte';
 	import AuthAlert from './AuthAlert.svelte';
+	import { PasskeyClient, PasskeyClientError } from './passkey-client';
 
 	/**
-	 * The signed-in user's passkeys (`@zeyolabs/kit/auth`): list, remove, and add one in this
-	 * browser. `fresh` and `passkeys` are the page's `AuthLoads.passkeys` result.
+	 * The signed-in user's passkeys: list, remove, and add one in this
+	 * browser. `fresh` and `passkeys` are the account page's `load` result.
 	 */
 	let {
 		fresh,
 		passkeys,
 		placeholder = 'Name, e.g. MacBook',
 		title = 'Passkeys',
-	}: Awaited<ReturnType<typeof AuthLoads.passkeys>> & {
+	}: PasskeysData & {
 		placeholder?: string;
 		title?: string;
 	} = $props();
