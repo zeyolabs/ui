@@ -1,4 +1,4 @@
-import type { RemoteCommand, RemoteForm, RemoteQueryFunction } from '$app/server';
+import type { RemoteCommand, RemoteForm, RemoteFormInput, RemoteQueryFunction } from '$app/server';
 import type { StandardSchemaV1 } from '@standard-schema/spec';
 import type { FormResult } from '@zeyolabs/kit/utils/form';
 
@@ -55,23 +55,20 @@ export type AccountMembersData = {
 	policies: AccountPolicy[];
 };
 
-type InviteInput = { email: string; policy: string };
-type PolicyInput = { key: string; name: string; permissions: string[] };
-
 /** The app's remote functions behind `AccountMembers`. */
 export type AccountMembersApi = {
-	invite: RemoteForm<InviteInput, FormResult<void>>;
-	inviteSchema: StandardSchemaV1<InviteInput, unknown>;
+	invite: RemoteForm<RemoteFormInput, FormResult<void>>;
+	inviteSchema: StandardSchemaV1<RemoteFormInput, unknown>;
 	members: RemoteQueryFunction<void, AccountMembersData>;
-	remove: RemoteCommand<{ userId: number }, Promise<void>>;
-	revoke: RemoteCommand<{ email: string }, Promise<void>>;
-	setPolicy: RemoteCommand<{ policy: string; userId: number }, Promise<void>>;
+	remove: RemoteCommand<{ userId: number }, void>;
+	revoke: RemoteCommand<{ email: string }, void>;
+	setPolicy: RemoteCommand<{ policy: string; userId: number }, void>;
 };
 
 /** The app's remote functions behind `AccountPolicies`. */
 export type AccountPoliciesApi = {
-	deletePolicy: RemoteCommand<{ key: string }, Promise<void>>;
+	deletePolicy: RemoteCommand<{ key: string }, void>;
 	members: RemoteQueryFunction<void, AccountMembersData>;
-	savePolicy: RemoteForm<PolicyInput, FormResult<void>>;
-	savePolicySchema: StandardSchemaV1<PolicyInput, unknown>;
+	savePolicy: RemoteForm<RemoteFormInput, FormResult<void>>;
+	savePolicySchema: StandardSchemaV1<RemoteFormInput, unknown>;
 };
