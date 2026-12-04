@@ -1,12 +1,8 @@
 <script lang="ts">
 	import Plus from '@lucide/svelte/icons/plus';
-	import {
-		deletePolicyCmd,
-		getAccountMembers,
-		savePolicyForm,
-	} from '@zeyolabs/kit/auth/accounts/accounts.remote';
-	import { AccountSchemas } from '@zeyolabs/kit/auth/accounts/schemas';
 	import { toast } from 'svelte-sonner';
+
+	import type { AccountPoliciesApi } from './types';
 
 	import Badge from '../badge/Badge.svelte';
 	import Boundary from '../boundary/Boundary.svelte';
@@ -20,10 +16,10 @@
 	import Title from '../text/Title.svelte';
 
 	/**
-	 * The account's policies (`@zeyolabs/kit/auth`): the built-in ones, read-only, and the
+	 * The account's policies: the built-in ones, read-only, and the
 	 * account's own, which owners can create, edit and delete from the app's permission keys.
 	 */
-	let { title = 'Policies' }: { title?: string } = $props();
+	let { api, title = 'Policies' }: { api: AccountPoliciesApi; title?: string } = $props();
 
 	type Editing = { isNew: boolean; key: string; name: string; permissions: string[] };
 
@@ -37,7 +33,7 @@
 
 	async function remove(key: string) {
 		try {
-			await deletePolicyCmd({ key });
+			await api.deletePolicy({ key });
 			toast.success('Policy deleted');
 		} catch (err) {
 			toast.error(err instanceof Error ? err.message : 'Could not delete the policy');
@@ -46,7 +42,7 @@
 </script>
 
 <Boundary message="Could not load the policies.">
-	{const data = $derived(await getAccountMembers())}
+	{const data = $derived(await api.members())}
 
 	<Card gap="sm" padding="md">
 		<div class="head">
@@ -86,24 +82,24 @@
 				<div class="editor">
 					<Form
 						defaults={{ key: editing.key, name: editing.name, permissions: editing.permissions }}
-						form={savePolicyForm}
+						form={api.savePolicy}
 						hidden={editing.isNew ? undefined : { key: editing.key }}
 						onSuccess={() => (editing = null)}
-						schema={AccountSchemas.PolicyForm}
+						schema={api.savePolicySchema}
 					>
 						<div class="row">
-							<TextField name="name" form={savePolicyForm} placeholder="Name, e.g. Support">
+							<TextField name="name" form={api.savePolicy} placeholder="Name, e.g. Support">
 								Name
 							</TextField>
 							{#if editing.isNew}
-								<TextField name="key" form={savePolicyForm} placeholder="key, e.g. support">
+								<TextField name="key" form={api.savePolicy} placeholder="key, e.g. support">
 									Key
 								</TextField>
 							{/if}
 						</div>
 						<CheckboxGroupField
 							name="permissions"
-							form={savePolicyForm}
+							form={api.savePolicy}
 							getKey={(p) => p}
 							getLabel={(p) => p}
 							getValue={(p) => p}
@@ -111,7 +107,7 @@
 							label="Permissions"
 						/>
 						<div class="row">
-							<Button form={savePolicyForm} size="sm">Save policy</Button>
+							<Button form={api.savePolicy} size="sm">Save policy</Button>
 							<Button onclick={() => (editing = null)} size="sm" variant="ghost">Cancel</Button>
 						</div>
 					</Form>

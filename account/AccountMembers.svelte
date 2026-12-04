@@ -1,15 +1,9 @@
 <script lang="ts">
 	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import UserPlus from '@lucide/svelte/icons/user-plus';
-	import {
-		getAccountMembers,
-		inviteMemberForm,
-		removeMemberCmd,
-		revokeInviteCmd,
-		setMemberPolicyCmd,
-	} from '@zeyolabs/kit/auth/accounts/accounts.remote';
-	import { AccountSchemas } from '@zeyolabs/kit/auth/accounts/schemas';
 	import { toast } from 'svelte-sonner';
+
+	import type { AccountMembersApi } from './types';
 
 	import Badge from '../badge/Badge.svelte';
 	import Boundary from '../boundary/Boundary.svelte';
@@ -23,11 +17,11 @@
 	import Title from '../text/Title.svelte';
 
 	/**
-	 * Members of the request's account (`@zeyolabs/kit/auth`): who is in it, with which policy,
+	 * Members of the request's account: who is in it, with which policy,
 	 * pending invites, and an invite form. Controls appear only when the caller's policy allows
 	 * them; the server checks again on every change.
 	 */
-	let { title = 'Members' }: { title?: string } = $props();
+	let { api, title = 'Members' }: { api: AccountMembersApi; title?: string } = $props();
 
 	type PolicyOption = { key: string; name: string };
 
@@ -44,7 +38,7 @@
 </script>
 
 <Boundary message="Could not load the members.">
-	{const data = $derived(await getAccountMembers())}
+	{const data = $derived(await api.members())}
 	{const assignable = $derived(
 		data.policies.filter((p) => p.key !== 'owner' || data.me.policy === 'owner') as PolicyOption[]
 	)}
@@ -69,7 +63,7 @@
 							onchange={(policy) =>
 								policy &&
 								policy !== member.policy &&
-								run(() => setMemberPolicyCmd({ policy, userId: member.userId }), 'Policy changed')}
+								run(() => api.setPolicy({ policy, userId: member.userId }), 'Policy changed')}
 							placeholder="Policy"
 							value={member.policy}
 						/>
@@ -77,7 +71,7 @@
 							aria-label="Remove {member.email}"
 							icon
 							onclick={() =>
-								run(() => removeMemberCmd({ userId: member.userId }), `Removed ${member.email}`)}
+								run(() => api.remove({ userId: member.userId }), `Removed ${member.email}`)}
 							size="sm"
 							variant="ghost-destructive"
 						>
@@ -105,8 +99,7 @@
 						</div>
 						{#if data.can.invite}
 							<Button
-								onclick={() =>
-									run(() => revokeInviteCmd({ email: invite.email }), 'Invitation revoked')}
+								onclick={() => run(() => api.revoke({ email: invite.email }), 'Invitation revoked')}
 								size="sm"
 								variant="ghost"
 							>
@@ -119,13 +112,13 @@
 		{/if}
 
 		{#if data.can.invite}
-			<Form class="account-invite" form={inviteMemberForm} schema={AccountSchemas.Invite}>
-				<EmailField name="email" form={inviteMemberForm} placeholder="name@example.com">
+			<Form class="account-invite" form={api.invite} schema={api.inviteSchema}>
+				<EmailField name="email" form={api.invite} placeholder="name@example.com">
 					Invite by email
 				</EmailField>
 				<SelectField
 					name="policy"
-					form={inviteMemberForm}
+					form={api.invite}
 					getKey={(p: PolicyOption) => p.key}
 					getLabel={(p: PolicyOption) => p.name}
 					getValue={(p: PolicyOption) => p.key}
@@ -133,7 +126,7 @@
 					label="Policy"
 					placeholder="Choose a policy"
 				/>
-				<Button form={inviteMemberForm}><UserPlus size={14} /> Invite</Button>
+				<Button form={api.invite}><UserPlus size={14} /> Invite</Button>
 			</Form>
 		{/if}
 	</Card>

@@ -1,6 +1,7 @@
 <script lang="ts">
-	import type { AuthLoads } from '@zeyolabs/kit/auth/loads';
 	import type { Snippet } from 'svelte';
+
+	import type { InviteData } from './types';
 
 	import Text from '../text/Text.svelte';
 	import AuthAlert from './AuthAlert.svelte';
@@ -8,7 +9,7 @@
 
 	/**
 	 * The invite page (`/invite?token=`): who is invited to which account, and the accept button,
-	 * or why it can't be accepted. `data` is the page's `AuthLoads.invite` result.
+	 * or why it can't be accepted. `data` is the invite page's `load` result.
 	 */
 	let {
 		accent = false,
@@ -18,7 +19,7 @@
 	}: {
 		accent?: boolean;
 		brand?: Snippet;
-		data: Awaited<ReturnType<typeof AuthLoads.invite>>;
+		data: InviteData;
 		fullscreen?: boolean;
 	} = $props();
 

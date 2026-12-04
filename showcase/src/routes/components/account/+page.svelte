@@ -34,7 +34,7 @@
 
 <PageHero
 	eyebrow="Components"
-	sub="The sign-in, invite and passkey pages for apps on @zeyolabs/kit auth. Each takes the page's AuthLoads data."
+	sub="The sign-in, invite and passkey pages. Each takes the data the app's page load returns, and the passkey client talks to the app's /auth/passkey routes."
 	title="Account"
 />
 

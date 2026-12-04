@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { AuthLoads } from '@zeyolabs/kit/auth/loads';
 	import type { Snippet } from 'svelte';
 
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { PasskeyClient } from '@zeyolabs/kit/auth/sessions/passkeys/client';
 	import { onMount } from 'svelte';
+
+	import type { SignInData } from './types';
 
 	import Button from '../form/Button.svelte';
 	import CodeInput from '../form/primitives/CodeInput.svelte';
@@ -15,18 +15,19 @@
 	import Text from '../text/Text.svelte';
 	import Turnstile from '../turnstile/Turnstile.svelte';
 	import AuthAlert from './AuthAlert.svelte';
+	import { PasskeyClient } from './passkey-client';
 
 	/**
-	 * Passwordless sign-in (`@zeyolabs/kit/auth`): a passkey where the browser supports one, else
-	 * an emailed code, and the step where the code is entered. `data` is the page's
-	 * `AuthLoads.login` result. Put it in an `AuthCard`, or under a page title.
+	 * Passwordless sign-in: a passkey where the browser supports one, else
+	 * an emailed code, and the step where the code is entered. `data` is the login page's
+	 * `load` result. Put it in an `AuthCard`, or under a page title.
 	 */
 	let {
 		data,
 		footer,
 		intro,
 	}: {
-		data: Awaited<ReturnType<typeof AuthLoads.login>>;
+		data: SignInData;
 		/** Below everything, e.g. the Access identity the app sees. */
 		footer?: Snippet;
 		intro?: string;
