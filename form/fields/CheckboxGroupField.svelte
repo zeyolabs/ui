@@ -67,7 +67,9 @@
 					{/if}
 				{/snippet}
 			</Checkbox.Root>
-			<FieldLabel class="form-checkbox-label" for={id}>{getLabel(item)}</FieldLabel>
+			<FieldLabel class="form-checkbox-label" for={id} required={false}>
+				{getLabel(item)}
+			</FieldLabel>
 		</div>
 	{/each}
 	{#if description}
