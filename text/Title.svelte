@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 
 	import { BG_CLASS, type Color, COLOR_CLASS } from './color';
+	import { type Align, ALIGN_CLASS, type Wrap, WRAP_CLASS } from './props';
 
 	type Level = 1 | 2 | 3 | 4 | 5 | 6;
 	type Size = 'lg' | 'md' | 'sm' | 'xl' | 'xs';
@@ -16,6 +17,7 @@
 	};
 
 	let {
+		align,
 		bg,
 		bold = false,
 		centerBelow = false,
@@ -24,11 +26,15 @@
 		clamp,
 		class: className = '',
 		color,
+		italic = false,
 		level,
 		maxWidth,
 		size,
 		truncate = false,
+		wrap,
 	}: {
+		/** Text alignment; `centered` is the same as `align="center"`. */
+		align?: Align;
 		/** Tinted chip background behind the text (e.g. flagging one invalid cell/value without
 		 * tinting its whole row) — same `Color` set as `color`. */
 		bg?: Color;
@@ -42,6 +48,7 @@
 		clamp?: number;
 		class?: string;
 		color?: Color;
+		italic?: boolean;
 		/** The tag only: renders `h{level}` for the document outline. It sets the look only through the
 		 * default `size` below. */
 		level: Level;
@@ -54,6 +61,9 @@
 		 * unlike Tailwind's `truncate`, the vertical axis stays `visible` so descenders (the font's
 		 * glyph box is taller than the tight h1/h2 line-height) don't get cropped by the clip box. */
 		truncate?: boolean;
+		/** `nowrap` keeps one line, `pre-wrap` keeps the text's own line breaks and spaces, `break`
+		 * wraps a long unbroken string (an email, a URL) instead of overflowing. */
+		wrap?: Wrap;
 	} = $props();
 
 	const tag = $derived(`h${level}` as const);
@@ -66,10 +76,13 @@
 <svelte:element
 	this={tag}
 	style={inlineStyle}
-	class="title-{look} {bold ? 'bold' : ''} {centered ? 'text-center' : ''} {color
-		? COLOR_CLASS[color]
-		: ''} {bg ? BG_CLASS[bg] : ''} {className}"
+	class="title-{look} {bold ? 'bold' : ''} {centered ? 'text-center' : ''} {align
+		? ALIGN_CLASS[align]
+		: ''} {wrap ? WRAP_CLASS[wrap] : ''} {color ? COLOR_CLASS[color] : ''} {bg
+		? BG_CLASS[bg]
+		: ''} {className}"
 	class:center-below={centerBelow}
+	class:italic
 	class:truncate-title={truncate}
 >
 	{@render children()}

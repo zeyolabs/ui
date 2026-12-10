@@ -18,6 +18,8 @@
 		{ level: 4, size: 'sm', spec: '16px / 600 / 1.5 / -0.01em' },
 		{ level: 5, size: 'xs', spec: 'body size / 600 / 1.5 / 0, card headings' },
 	];
+
+	const preWrapSample = "Keeps the text's own\nline breaks and  spaces";
 </script>
 
 <svelte:head>
@@ -174,6 +176,27 @@
 			hard-cut after 2 lines, no ellipsis.
 		</Text>
 	</div>
+</ShowcaseSection>
+
+<ShowcaseSection
+	code={`<Text italic>Italic</Text>
+<Text align="right">Right-aligned</Text>
+<Text wrap="nowrap">No wrapping, stays on one line</Text>
+<Text wrap="pre-wrap">Keeps the text's own
+line breaks and  spaces</Text>
+<Text wrap="break">averyveryveryveryverylongunbrokenstringlikeanemailaddress@example.com</Text>`}
+	description="italic, align (left | center | right) and wrap (nowrap | pre-wrap | break) on Text, Span and Title. break wraps a long unbroken string (an email, a URL) instead of letting it overflow."
+	title="italic, align, wrap"
+>
+	<Stack gap="sm">
+		<Text italic>Italic</Text>
+		<Text align="right">Right-aligned</Text>
+		<div style="max-width: 220px;" class="maxwidth-demo-text">
+			<Text wrap="nowrap">No wrapping, stays on one line and overflows</Text>
+			<Text wrap="pre-wrap">{preWrapSample}</Text>
+			<Text wrap="break">averyveryveryveryverylongunbrokenstring@example.com</Text>
+		</div>
+	</Stack>
 </ShowcaseSection>
 
 <ShowcaseSection
