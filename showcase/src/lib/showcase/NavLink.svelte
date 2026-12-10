@@ -2,10 +2,10 @@
 	import type { Component } from 'svelte';
 
 	import { page } from '$app/state';
-	import SidebarItem from '@zeyolabs/ui/sidebar/SidebarItem.svelte';
+	import SidebarRailItem from '@zeyolabs/ui/sidebar/SidebarRailItem.svelte';
 
 	let { href, icon, label }: { href: string; icon?: Component<{ size?: number }>; label: string } =
 		$props();
 </script>
 
-<SidebarItem current={page.url.pathname === href} {href} {icon}>{label}</SidebarItem>
+<SidebarRailItem current={page.url.pathname === href} {href} {icon} {label} />

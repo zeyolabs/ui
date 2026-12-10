@@ -23,10 +23,9 @@
 		Type,
 	} from '@lucide/svelte';
 	import SplitShell from '@zeyolabs/ui/layout/SplitShell.svelte';
-	import Sidebar from '@zeyolabs/ui/sidebar/Sidebar.svelte';
-	import SidebarBrand from '@zeyolabs/ui/sidebar/SidebarBrand.svelte';
 	import SidebarButton from '@zeyolabs/ui/sidebar/SidebarButton.svelte';
-	import SidebarGroup from '@zeyolabs/ui/sidebar/SidebarGroup.svelte';
+	import SidebarRail from '@zeyolabs/ui/sidebar/SidebarRail.svelte';
+	import SidebarRailLabel from '@zeyolabs/ui/sidebar/SidebarRailLabel.svelte';
 	import Span from '@zeyolabs/ui/text/Span.svelte';
 	import { theme } from '@zeyolabs/ui/theme/theme.svelte';
 	import UpdateOverlay from '@zeyolabs/ui/update/UpdateOverlay.svelte';
@@ -37,53 +36,58 @@
 	import '../app.css';
 
 	let { children }: { children: Snippet } = $props();
+	let collapsed = $state(false);
 </script>
 
 <div class="h-dvh [&>*]:h-full">
-	<SplitShell sidebarWidth={232}>
+	<SplitShell sidebarWidth={collapsed ? 56 : 232}>
 		{#snippet sidebar()}
-			<Sidebar>
+			<SidebarRail bind:collapsed>
 				{#snippet brand()}
-					<SidebarBrand href={resolve('/')} label="Zeyo UI" mark="z" />
+					<a class="brand" href={resolve('/')}>
+						<div class="mark" aria-hidden="true">z</div>
+						{#if !collapsed}<Span bold>Zeyo UI</Span>{/if}
+					</a>
 				{/snippet}
 
-				<SidebarGroup label="Foundations">
-					<NavLink href={resolve('/foundations/colors')} icon={Palette} label="Colors" />
-					<NavLink href={resolve('/foundations/typography')} icon={Type} label="Typography" />
-					<NavLink href={resolve('/foundations/layout')} icon={Grid2x2} label="Layout" />
-				</SidebarGroup>
+				<SidebarRailLabel>Foundations</SidebarRailLabel>
+				<NavLink href={resolve('/foundations/colors')} icon={Palette} label="Colors" />
+				<NavLink href={resolve('/foundations/typography')} icon={Type} label="Typography" />
+				<NavLink href={resolve('/foundations/layout')} icon={Grid2x2} label="Layout" />
 
-				<SidebarGroup label="Components">
-					<NavLink href={resolve('/components')} icon={LayoutGrid} label="Overview" />
-					<NavLink href={resolve('/components/buttons')} icon={MousePointerClick} label="Buttons" />
-					<NavLink href={resolve('/components/badges-status')} icon={Tag} label="Badges & status" />
-					<NavLink href={resolve('/components/cards-stats')} icon={Gauge} label="Cards & data" />
-					<NavLink href={resolve('/components/tables')} icon={Table} label="Tables" />
-					<NavLink
-						href={resolve('/components/overlays')}
-						icon={PanelsTopLeft}
-						label="Overlays & tabs"
-					/>
-					<NavLink href={resolve('/components/feedback')} icon={MessageSquare} label="Feedback" />
-					<NavLink href={resolve('/components/forms')} icon={TextCursorInput} label="Forms" />
-					<NavLink href={resolve('/components/combobox')} icon={Combine} label="Combobox" />
-					<NavLink href={resolve('/components/emails')} icon={Mail} label="Emails" />
-					<NavLink href={resolve('/components/account')} icon={KeyRound} label="Account" />
-				</SidebarGroup>
+				<SidebarRailLabel>Components</SidebarRailLabel>
+				<NavLink href={resolve('/components')} icon={LayoutGrid} label="Overview" />
+				<NavLink href={resolve('/components/buttons')} icon={MousePointerClick} label="Buttons" />
+				<NavLink href={resolve('/components/badges-status')} icon={Tag} label="Badges & status" />
+				<NavLink href={resolve('/components/cards-stats')} icon={Gauge} label="Cards & data" />
+				<NavLink href={resolve('/components/tables')} icon={Table} label="Tables" />
+				<NavLink
+					href={resolve('/components/overlays')}
+					icon={PanelsTopLeft}
+					label="Overlays & tabs"
+				/>
+				<NavLink href={resolve('/components/feedback')} icon={MessageSquare} label="Feedback" />
+				<NavLink href={resolve('/components/forms')} icon={TextCursorInput} label="Forms" />
+				<NavLink href={resolve('/components/combobox')} icon={Combine} label="Combobox" />
+				<NavLink href={resolve('/components/emails')} icon={Mail} label="Emails" />
+				<NavLink href={resolve('/components/account')} icon={KeyRound} label="Account" />
 
-				<SidebarGroup label="More">
-					<NavLink href={resolve('/reference')} icon={BookOpen} label="Full reference" />
-				</SidebarGroup>
+				<SidebarRailLabel>More</SidebarRailLabel>
+				<NavLink href={resolve('/reference')} icon={BookOpen} label="Full reference" />
 
-				{#snippet foot()}
-					<Span class="tagline" color="secondary">
-						<Layers size={13} /> Components &amp; tokens
-					</Span>
-					<SidebarButton aria-label="Toggle theme" onclick={() => theme.toggle()}>
-						{#if theme.dark}<Sun size={14} />{:else}<Moon size={14} />{/if}
-					</SidebarButton>
+				{#snippet footer()}
+					<div class="foot">
+						{#if !collapsed}
+							<Span class="tagline" color="secondary">
+								<Layers size={13} /> Components &amp; tokens
+							</Span>
+						{/if}
+						<SidebarButton aria-label="Toggle theme" onclick={() => theme.toggle()}>
+							{#if theme.dark}<Sun size={14} />{:else}<Moon size={14} />{/if}
+						</SidebarButton>
+					</div>
 				{/snippet}
-			</Sidebar>
+			</SidebarRail>
 		{/snippet}
 		{#snippet content()}
 			<main>{@render children()}</main>
@@ -105,6 +109,33 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--tx);
+		text-decoration: none;
+	}
+	.mark {
+		display: grid;
+		place-items: center;
+		width: 22px;
+		height: 22px;
+		border-radius: var(--radius-sm);
+		background: var(--primary-strong);
+		color: var(--primary-soft);
+		font-size: 13px;
+		font-weight: 700;
+	}
+	.foot {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+		padding: 8px 12px;
+		border-top: 1px solid var(--bd);
 	}
 
 	main {
