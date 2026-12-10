@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { House, Settings, Users } from '@lucide/svelte';
 	import Card from '@zeyolabs/ui/card/Card.svelte';
 	import Button from '@zeyolabs/ui/form/Button.svelte';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
@@ -10,6 +11,9 @@
 	import SplitShell from '@zeyolabs/ui/layout/SplitShell.svelte';
 	import Stack from '@zeyolabs/ui/layout/Stack.svelte';
 	import PageHero from '@zeyolabs/ui/page-hero/PageHero.svelte';
+	import SidebarRail from '@zeyolabs/ui/sidebar/SidebarRail.svelte';
+	import SidebarRailGroup from '@zeyolabs/ui/sidebar/SidebarRailGroup.svelte';
+	import SidebarRailItem from '@zeyolabs/ui/sidebar/SidebarRailItem.svelte';
 	import Span from '@zeyolabs/ui/text/Span.svelte';
 	import Text from '@zeyolabs/ui/text/Text.svelte';
 	import Title from '@zeyolabs/ui/text/Title.svelte';
@@ -34,6 +38,7 @@
 		{ name: 'rainbow', sample: 'rainbow' },
 	];
 
+	let railCollapsed = $state(false);
 	let activeRow = $state(0);
 	const classDemoRows = ['Row one', 'Row two', 'Row three'];
 
@@ -309,6 +314,32 @@
 </ShowcaseSection>
 
 <ShowcaseSection
+	code={`<SidebarRail bind:collapsed>
+  {#snippet brand()}...{/snippet}
+  <SidebarRailItem current href="/" icon={Home} label="Home" />
+  <SidebarRailGroup href="/people" icon={Users} label="People">
+    <SidebarRailItem href="/people/new" label="Add" />
+  </SidebarRailGroup>
+</SidebarRail>`}
+	description="Sidebar that collapses to an icon rail. The caller owns collapsed (bind it, persist it) and the column width; groups open themselves when a child is current."
+	title="SidebarRail"
+>
+	<div style:width={railCollapsed ? '56px' : '220px'} class="rail-demo">
+		<SidebarRail bind:collapsed={railCollapsed}>
+			{#snippet brand()}
+				<Span bold>{railCollapsed ? 'z' : 'Zeyo'}</Span>
+			{/snippet}
+			<SidebarRailItem current href="#home" icon={House} label="Home" />
+			<SidebarRailGroup href="#people" icon={Users} label="People">
+				<SidebarRailItem href="#add" label="Add" />
+				<SidebarRailItem href="#roles" label="Roles" />
+			</SidebarRailGroup>
+			<SidebarRailItem href="#settings" icon={Settings} label="Settings" />
+		</SidebarRail>
+	</div>
+</ShowcaseSection>
+
+<ShowcaseSection
 	code={`<SplitShell sidebarWidth={200}>
   {#snippet sidebar()}...{/snippet}
   {#snippet content()}...{/snippet}
@@ -481,6 +512,13 @@
 		margin: 0 0 var(--spacing-xs);
 	}
 
+	.rail-demo {
+		height: 260px;
+		border: 1px solid var(--bd);
+		border-radius: var(--radius-sm);
+		overflow: hidden;
+		transition: width 0.2s;
+	}
 	.split-demo {
 		width: 100%;
 		height: 220px;
