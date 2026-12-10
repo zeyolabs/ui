@@ -9,7 +9,7 @@
 	type Size = 'sm' | 'xs' | (string & {});
 	type Variant = 'default' | 'destructive' | 'ghost' | 'ghost-destructive' | (string & {});
 
-	interface Props extends Omit<HTMLButtonAttributes, 'form' | 'type'> {
+	interface Props extends Omit<HTMLButtonAttributes, 'form'> {
 		children?: Snippet;
 		class?: string;
 		form?: Omit<RemoteForm<Input, unknown>, 'for'> | RemoteForm<Input, unknown>;
@@ -42,17 +42,25 @@
 		reset = false,
 		size,
 		target,
+		type: typeProp,
 		variant = 'default',
 		...restProps
 	}: Props = $props();
 
 	const isPending = $derived(form ? form.pending > 0 : loading);
-	const type = $derived(reset ? 'reset' : form ? 'submit' : 'button');
+	const resolvedType = $derived(typeProp ?? (reset ? 'reset' : form ? 'submit' : 'button'));
 	const classes = $derived(`btn ${variant} ${size ?? ''} ${icon ? 'icon' : ''} ${className}`);
 </script>
 
 {#if href}
-	<ButtonPrimitive.Root class={classes} aria-label={ariaLabel} {href} {rel} {target}>
+	<ButtonPrimitive.Root
+		class={classes}
+		aria-label={ariaLabel}
+		{href}
+		{rel}
+		{target}
+		{...restProps as Record<string, unknown>}
+	>
 		{@render children?.()}
 	</ButtonPrimitive.Root>
 {:else}
@@ -60,7 +68,7 @@
 		class={classes}
 		aria-label={ariaLabel}
 		disabled={disabled || isPending}
-		{type}
+		type={resolvedType}
 		{...restProps}
 	>
 		{#if isPending}
