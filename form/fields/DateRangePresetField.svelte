@@ -12,6 +12,7 @@
 
 <script generics="P extends string" lang="ts">
 	import { parseDate } from '@internationalized/date';
+	import { DateFormat } from '@zeyolabs/kit/utils/date-format';
 	import { Datetime, ServerDt } from '@zeyolabs/kit/utils/datetime';
 	import { untrack } from 'svelte';
 
@@ -37,15 +38,15 @@
 	let selected = $state<'custom' | P>(fallback);
 	// svelte-ignore state_referenced_locally
 	let customFrom = $state(
-		Datetime.formatDateISO(ServerDt.today().subtract({ days: presets[0]?.days ?? 7 }))
+		DateFormat.dateISO(ServerDt.today().subtract({ days: presets[0]?.days ?? 7 }))
 	);
-	let customTo = $state(Datetime.formatDateISO(ServerDt.today()));
+	let customTo = $state(DateFormat.dateISO(ServerDt.today()));
 
 	function applyPreset(v: 'custom' | P | undefined) {
 		const preset = presets.find((p) => p.value === v);
 		if (!preset) return;
-		customTo = Datetime.formatDateISO(ServerDt.today());
-		customFrom = Datetime.formatDateISO(ServerDt.today().subtract({ days: preset.days }));
+		customTo = DateFormat.dateISO(ServerDt.today());
+		customFrom = DateFormat.dateISO(ServerDt.today().subtract({ days: preset.days }));
 	}
 
 	const selectItems = $derived([
@@ -73,7 +74,7 @@
 						from = clamped;
 						// Reflect the applied start date in the field; the write settles on the next
 						// effect run (the clamped span no longer exceeds the limit).
-						customFrom = Datetime.formatDateISO(clamped);
+						customFrom = DateFormat.dateISO(clamped);
 					}
 				}
 				next = { from, kind: 'custom', to };
