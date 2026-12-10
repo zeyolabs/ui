@@ -8,7 +8,7 @@
 	import Calendar from '@lucide/svelte/icons/calendar';
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
-	import { Datetime } from '@zeyolabs/kit/utils/datetime';
+	import { DateFormat } from '@zeyolabs/kit/utils/date-format';
 	import { type DateRange, Popover, RangeCalendar } from 'bits-ui';
 
 	import { createFormView, createLocalSelectView, type FieldView } from '../field-view.svelte.js';
@@ -86,7 +86,7 @@
 
 	const displayLabel = $derived(
 		calendarValue.start && calendarValue.end
-			? `${Datetime.formatDateFull(calendarValue.start as CalendarDate)} – ${Datetime.formatDateFull(calendarValue.end as CalendarDate)}`
+			? `${DateFormat.dateFull(calendarValue.start as CalendarDate)} – ${DateFormat.dateFull(calendarValue.end as CalendarDate)}`
 			: 'Select date range'
 	);
 

@@ -3,7 +3,7 @@
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
 	import { CalendarDate } from '@internationalized/date';
-	import { Datetime } from '@zeyolabs/kit/utils/datetime';
+	import { DateFormat } from '@zeyolabs/kit/utils/date-format';
 
 	import IconInputWrapper from './IconInputWrapper.svelte';
 	import Input from './Input.svelte';
@@ -47,5 +47,5 @@
 	{/snippet}
 </IconInputWrapper>
 {#if showDate && value !== undefined}
-	<p class="text-[13px] italic">{Datetime.formatDateFull(value)}</p>
+	<p class="text-[13px] italic">{DateFormat.dateFull(value)}</p>
 {/if}

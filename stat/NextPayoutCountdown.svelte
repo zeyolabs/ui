@@ -9,7 +9,7 @@
 	// The next affiliate payout run — the 1st of next month, at midnight in the viewer's own
 	// timezone. Shared by apps/affiliate's payments page and apps/admin's affiliate drawer so
 	// admins see the same clock affiliates do.
-	import { Datetime } from '@zeyolabs/kit/utils/datetime';
+	import { DateFormat } from '@zeyolabs/kit/utils/date-format';
 
 	import ValueBox from './ValueBox.svelte';
 
@@ -47,6 +47,6 @@
 
 <ValueBox
 	label="Next payout date"
-	value={nextPayoutDate ? Datetime.formatLocalDateNum(nextPayoutDate) : '—'}
+	value={nextPayoutDate ? DateFormat.localDateNum(nextPayoutDate) : '—'}
 />
 <ValueBox label="Time remaining" value={payoutCountdownText} />
