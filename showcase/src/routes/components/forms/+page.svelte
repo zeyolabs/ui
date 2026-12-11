@@ -7,6 +7,7 @@
 		EmailField,
 		FileField,
 		MessageField,
+		MobileField,
 		NumberField,
 		Option,
 		RadioField,
@@ -78,6 +79,7 @@
 	code={`<Form form={demoContactForm} schema={DemoContactSchema}>
   <TextField name="name" form={demoContactForm}>Name</TextField>
   <EmailField name="email" form={demoContactForm}>Email</EmailField>
+  <MobileField name="mobile" form={demoContactForm} optional>Mobile (optional)</MobileField>
   <SelectField
     name="topic"
     form={demoContactForm}
@@ -102,6 +104,7 @@
 		<EmailField name="email" form={demoContactForm} placeholder="jane@company.com">
 			Email
 		</EmailField>
+		<MobileField name="mobile" form={demoContactForm} optional>Mobile (optional)</MobileField>
 		<SelectField
 			name="topic"
 			form={demoContactForm}
