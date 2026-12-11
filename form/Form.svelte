@@ -108,7 +108,6 @@
 	// Guards repeat submits (double-clicks, Enter twice on a slow connection), each of which would
 	// send its own request. kit's `remote.pending` can't be used: it is incremented before the
 	// enhance callback runs, so the callback can't tell itself apart.
-	let inFlight = $state(false);
 
 	// Submits held for inputs that aren't ready yet (`holdSubmit`); one queued submit is sent as
 	// soon as they all are.
@@ -126,9 +125,6 @@
 		onSettled(listener) {
 			settledListeners.add(listener);
 			return () => settledListeners.delete(listener);
-		},
-		get pending() {
-			return inFlight;
 		},
 		get queued() {
 			return queued;
@@ -154,18 +150,15 @@
 	// Only submits that reach the server get here: one kit's preflight blocks never runs the
 	// enhance callback. A throwing listener mustn't stop the others.
 	function notifySettled(failed: boolean) {
-		for (const listener of [...settledListeners, ...(onSettled ? [onSettled] : [])]) {
+		const run = (listener: ((failed: boolean) => void) | undefined) => {
 			try {
-				listener(failed);
+				listener?.(failed);
 			} catch (e) {
 				console.error(e);
 			}
-		}
-	}
-
-	function setInFlight(value: boolean) {
-		inFlight = value;
-		pending = value;
+		};
+		for (const listener of settledListeners) run(listener);
+		run(onSettled);
 	}
 
 	// Only render hidden inputs whose value is set — `as('hidden', value)` throws on
@@ -199,7 +192,7 @@
 <form
 	bind:this={formElement}
 	class={className}
-	aria-busy={inFlight}
+	aria-busy={pending}
 	novalidate
 	onformdata={dropUnboundFields}
 	oninput={(event) => {
@@ -221,14 +214,14 @@
 	}}
 	use:applyEnctype
 	{...remote.preflight(schema).enhance(async (instance) => {
-		if (inFlight) return;
+		if (pending) return;
 		if (!online.current) {
 			toast.error("You're offline. Check your connection and try again.");
 			return;
 		}
 
 		let failed = true; // until the response says otherwise (a throw leaves it set)
-		setInFlight(true);
+		pending = true;
 		let resubmit = false;
 		let slowToastId: number | string | undefined;
 		const slowTimer = setTimeout(() => {
@@ -270,6 +263,8 @@
 		} catch (e) {
 			// Needs a recent re-verify: confirm it's you, then send the same form again.
 			if (onReauth && Reauth.isRequired(e)) {
+				clearTimeout(slowTimer);
+				if (slowToastId !== undefined) toast.dismiss(slowToastId);
 				resubmit = await onReauth();
 				return;
 			}
@@ -279,10 +274,11 @@
 		} finally {
 			clearTimeout(slowTimer);
 			if (slowToastId !== undefined) toast.dismiss(slowToastId);
-			setInFlight(false);
-			// A re-auth retry isn't settled yet: it goes again with the same values.
+			pending = false;
+			// A re-auth retry sends again with the same values, so listeners renew single-use ones
+			// (a bot-check token) first; a hold then releases the retry once they are ready.
+			notifySettled(failed);
 			if (resubmit) instance.element.requestSubmit();
-			else notifySettled(failed);
 		}
 	})}
 >

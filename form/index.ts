@@ -17,7 +17,6 @@ export { default as SliderField } from './fields/SliderField.svelte';
 export { default as SwitchField } from './fields/SwitchField.svelte';
 export { default as TextField } from './fields/TextField.svelte';
 export { default as TimeField } from './fields/TimeField.svelte';
-export { getFormContext, setFormContext } from './form-context';
+export { getFormContext } from './form-context';
 export { default as Form } from './Form.svelte';
-export { default as FormTurnstile } from './FormTurnstile.svelte';
 export { default as UnsavedBar } from './UnsavedBar.svelte';

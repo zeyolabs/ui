@@ -1,10 +1,10 @@
 <script lang="ts">
 	import Loader2 from '@lucide/svelte/icons/loader-2';
 
-	import type { FieldIssue } from './field-view.svelte.js';
+	import type { FieldIssue } from '../form/field-view.svelte.js';
 
-	import { loadTurnstile, type TurnstileApi } from '../turnstile/load';
-	import { getFormContext } from './form-context';
+	import { getFormContext } from '../form/form-context';
+	import { loadTurnstile, type TurnstileApi } from './load';
 
 	/**
 	 * Cloudflare Turnstile to place inside a `<Form>`, with the hidden token `field` of that form.
@@ -104,29 +104,30 @@
 	{/if}
 	<div {@attach widget}></div>
 	<div aria-live="polite">
-		{#if token}
-			{#each field.issues() ?? [] as issue, i (i)}
-				<p class="form-error">{issue.message}</p>
-			{/each}
-		{:else if status === 'load-failed'}
-			<p class="form-error">
-				Couldn't load the security check. Check your connection, turn off any content blocker for
-				this site, then reload the page.
-			</p>
-		{:else if status === 'error'}
-			<p class="form-error">
-				The security check couldn't verify this browser. Reload the page to try again. If it keeps
-				failing, try another browser or turn off any content blocker for this site.
-			</p>
-		{:else if status === 'interactive'}
-			<p class="form-description">Please complete the security check above to continue.</p>
-		{:else}
-			<p class="form-description status">
-				<Loader2 class="animate-spin" size={14} />
-				{form?.queued
-					? 'Finishing a quick security check, then continuing…'
-					: 'Running a quick security check…'}
-			</p>
+		{#each field.issues() ?? [] as issue, i (i)}
+			<p class="form-error">{issue.message}</p>
+		{/each}
+		{#if !token}
+			{#if status === 'load-failed'}
+				<p class="form-error">
+					Couldn't load the security check. Check your connection, turn off any content blocker for
+					this site, then reload the page.
+				</p>
+			{:else if status === 'error'}
+				<p class="form-error">
+					The security check couldn't verify this browser. Reload the page to try again. If it keeps
+					failing, try another browser or turn off any content blocker for this site.
+				</p>
+			{:else if status === 'interactive'}
+				<p class="form-description">Please complete the security check above to continue.</p>
+			{:else}
+				<p class="form-description status">
+					<Loader2 class="animate-spin" size={14} />
+					{form?.queued
+						? 'Finishing a quick security check, then continuing…'
+						: 'Running a quick security check…'}
+				</p>
+			{/if}
 		{/if}
 	</div>
 </div>

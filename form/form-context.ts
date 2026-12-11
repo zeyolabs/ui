@@ -11,11 +11,10 @@ export interface FormContext {
 	/**
 	 * Calls `listener` each time a sent submit finishes; `failed` = rejected with issues, an
 	 * error result, or a throw (a redirect counts as success). Not called for submits kit's
-	 * preflight blocks (nothing sent) or before a re-auth retry. Returns the unregister.
+	 * preflight blocks (nothing sent). A re-auth retry reports first, as a failure. Returns the
+	 * unregister.
 	 */
 	onSettled(listener: (failed: boolean) => void): () => void;
-	/** `true` while a submit from the enclosing `<Form>` is in flight. */
-	readonly pending: boolean;
 	/** `true` while a submit waits on a `holdSubmit`. */
 	readonly queued: boolean;
 }
