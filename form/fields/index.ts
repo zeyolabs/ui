@@ -9,6 +9,7 @@ export { default as FileField } from './FileField.svelte';
 export { default as HexColorField } from './HexColorField.svelte';
 export { default as IntervalField } from './IntervalField.svelte';
 export { default as MessageField } from './MessageField.svelte';
+export { default as MobileField } from './MobileField.svelte';
 export { default as NumberField } from './NumberField.svelte';
 export { default as Option } from './Option.svelte';
 export { default as RadioField } from './RadioField.svelte';

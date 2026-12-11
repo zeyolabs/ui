@@ -10,6 +10,7 @@ export const DemoContactSchema = z.object({
 	/** Ticked checkboxes; none ticked sends nothing, hence the default. */
 	interests: z.array(z.enum(DEMO_INTERESTS)).default([]),
 	message: SchemaForm.nullable(Schema.Text.max(500)),
+	mobile: SchemaForm.nullable(Schema.Mobile),
 	name: Schema.Text.max(80),
 	seats: SchemaForm.nullable(SchemaForm.Number),
 	subscribe: SchemaForm.Boolean,

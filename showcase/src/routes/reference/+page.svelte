@@ -42,9 +42,9 @@
 					note: 'Same Field pattern as TextField/EmailField shown in Components → Forms.',
 				},
 				{
-					component: 'PhoneField',
-					import: '@zeyolabs/ui/form/PhoneField.svelte',
-					note: 'Wraps libphonenumber-js for validated phone input.',
+					component: 'MobileField',
+					import: '@zeyolabs/ui/form/fields',
+					note: 'Country picker with flag and dial code (+44 by default) over libphonenumber-js; submits E.164 and prefills from a stored number.',
 				},
 			],
 			reason: 'Same Field pattern already shown — not repeated for every variant',
