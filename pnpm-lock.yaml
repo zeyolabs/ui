@@ -62,8 +62,8 @@ importers:
         specifier: 2.2.12
         version: 2.2.12
       '@zeyolabs/kit':
-        specifier: 2026.12.5
-        version: 2026.12.5(7ce7717db306fba4737ec137a21417d2)
+        specifier: 2026.12.6
+        version: 2026.12.6(7ce7717db306fba4737ec137a21417d2)
       eslint:
         specifier: 10.15.0
         version: 10.15.0(jiti@2.7.0)(supports-color@10.2.2)
@@ -1486,8 +1486,8 @@ packages:
       vitest:
         optional: true
 
-  '@zeyolabs/kit@2026.12.5':
-    resolution: {integrity: sha512-ubjO/0jeAIZMfT74cQZHmurWjJTft6aRkNKBgwVnflfobzuacDO1UnVhpNjDj5HwxtjRp5SZ4V6hB/njSgUHEA==}
+  '@zeyolabs/kit@2026.12.6':
+    resolution: {integrity: sha512-D5o9Q64TcOE4psZPyYvpq9BhXHhaDhQmJWKUZd0L+c9kyAYw6GpwznRdDHxbjlaIHYqJZZs4n5Rnx6vvrY8Fow==}
     engines: {node: '>=24.0.0', pnpm: ^11.0.0}
     peerDependencies:
       '@cloudflare/workers-types': '*'
@@ -4113,7 +4113,7 @@ snapshots:
       - typescript
       - wrangler
 
-  '@zeyolabs/kit@2026.12.5(7ce7717db306fba4737ec137a21417d2)':
+  '@zeyolabs/kit@2026.12.6(7ce7717db306fba4737ec137a21417d2)':
     dependencies:
       '@bufbuild/protobuf': 2.17.0
       '@clickhouse/client-web': 1.25.0
