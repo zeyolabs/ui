@@ -8,7 +8,7 @@
 	import type { RemoteForm, RemoteFormInput, RemoteQueryUpdate } from '$app/server';
 	import type { StandardSchemaV1 } from '@standard-schema/spec';
 	import type { FormResult } from '@zeyolabs/kit/utils/form';
-	import type { ComponentProps, Snippet } from 'svelte';
+	import type { Snippet } from 'svelte';
 
 	import { Reauth } from '@zeyolabs/kit/auth/reauth';
 	import { tick } from 'svelte';
@@ -18,7 +18,6 @@
 
 	import { setFormChangeListener } from './field-view.svelte.js';
 	import { setFormContext } from './form-context';
-	import FormTurnstile from './FormTurnstile.svelte';
 
 	/** How long a submit may be in flight before warning the user their connection is slow. */
 	const SLOW_SUBMIT_MS = 4000;
@@ -36,6 +35,12 @@
 		enctype?: 'application/x-www-form-urlencoded' | 'multipart/form-data';
 		form: AnyRemoteForm;
 		hidden?: Partial<Input>;
+		/**
+		 * While this returns `false` a submit is held, then sent as soon as it returns `true`: for
+		 * input that isn't ready yet (a bot-check token, an upload). Read reactive state in it so the
+		 * held submit notices the change. Children can add holds too (`getFormContext().holdSubmit`).
+		 */
+		holdUntil?: () => boolean;
 		onError?: (info: { data?: Data; message?: string }) => void;
 		onInput?: (event: Event) => void;
 		/**
@@ -44,6 +49,12 @@
 		 * Without it that rejection is an ordinary error.
 		 */
 		onReauth?: () => Promise<boolean>;
+		/**
+		 * Called each time a sent submit finishes; `failed` = rejected with issues, an error result,
+		 * or a throw. Not called for a submit kit's preflight blocks (nothing was sent). Use it to
+		 * renew a single-use value such as a bot-check token.
+		 */
+		onSettled?: (failed: boolean) => void;
 		onSuccess?: (data: Data) => void;
 		onThrow?: (error: unknown) => void;
 		onWarning?: (info: { data?: Data; message?: string }) => void;
@@ -51,12 +62,6 @@
 		pending?: boolean;
 		reset?: boolean;
 		schema: StandardSchemaV1<Input, unknown>;
-		/**
-		 * Cloudflare Turnstile bot check: the form renders the widget after its children, puts the
-		 * token in the hidden `field`, holds a submit until the token is in and gets a fresh one after
-		 * each submit. `action` must match the one the server verifies.
-		 */
-		turnstile?: { action: string; field: keyof Input & string; siteKey: string };
 		/** Queries the client asks the server to refresh in the same request (single-flight). */
 		updates?: RemoteQueryUpdate[];
 		/**
@@ -75,16 +80,17 @@
 		enctype,
 		form: remote,
 		hidden,
+		holdUntil,
 		onError,
 		onInput,
 		onReauth,
+		onSettled,
 		onSuccess,
 		onThrow,
 		onWarning,
 		pending = $bindable(false),
 		reset = true,
 		schema,
-		turnstile,
 		updates = [],
 		validateOn = 'input',
 	}: Props = $props();
@@ -110,7 +116,7 @@
 	let queued = $state(false);
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- callbacks, never read reactively
 	const settledListeners = new Set<(failed: boolean) => void>();
-	const allReady = () => [...holds].every((ready) => ready());
+	const allReady = () => (holdUntil?.() ?? true) && [...holds].every((ready) => ready());
 
 	setFormContext({
 		holdSubmit(ready) {
@@ -148,7 +154,7 @@
 	// Only submits that reach the server get here: one kit's preflight blocks never runs the
 	// enhance callback. A throwing listener mustn't stop the others.
 	function notifySettled(failed: boolean) {
-		for (const listener of settledListeners) {
+		for (const listener of [...settledListeners, ...(onSettled ? [onSettled] : [])]) {
 			try {
 				listener(failed);
 			} catch (e) {
@@ -284,13 +290,4 @@
 		<input {...remote.fields[name].as('hidden', value)} />
 	{/each}
 	{@render children?.(formElement)}
-	{#if turnstile}
-		<FormTurnstile
-			action={turnstile.action}
-			field={remote.fields[turnstile.field] as unknown as ComponentProps<
-				typeof FormTurnstile
-			>['field']}
-			siteKey={turnstile.siteKey}
-		/>
-	{/if}
 </form>

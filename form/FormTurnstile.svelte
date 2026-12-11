@@ -7,9 +7,10 @@
 	import { getFormContext } from './form-context';
 
 	/**
-	 * Cloudflare Turnstile for a `<Form>` (set through its `turnstile` prop). Invisible unless
-	 * Cloudflare wants an interaction, with a status line meanwhile. A submit pressed before the
-	 * token arrives is held by the form and sent once it does; every submit gets a fresh token.
+	 * Cloudflare Turnstile to place inside a `<Form>`, with the hidden token `field` of that form.
+	 * Invisible unless Cloudflare wants an interaction, with a status line meanwhile. It registers
+	 * with the form's hold and settled hooks: a submit pressed before the token arrives is held and
+	 * sent once it does, and every submit gets a fresh token.
 	 */
 	let {
 		action,
