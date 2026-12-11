@@ -6,14 +6,20 @@ export type TurnstileApi = {
 		options: {
 			/** Which form this is. The server rejects a token solved for another action. */
 			action: string;
+			'after-interactive-callback'?: () => void;
+			/** `'interaction-only'` keeps the widget invisible unless Cloudflare wants a click. */
+			appearance?: 'always' | 'execute' | 'interaction-only';
+			'before-interactive-callback'?: () => void;
 			callback: (token: string) => void;
 			/** Return true to mark the error handled, so Turnstile doesn't throw it. */
 			'error-callback': (code: string) => boolean;
 			'expired-callback': () => void;
 			'response-field': boolean;
 			sitekey: string;
+			size?: 'compact' | 'flexible' | 'invisible' | 'normal';
 			theme: 'auto' | 'dark' | 'light';
-			'timeout-callback': () => void;
+			'timeout-callback'?: () => void;
+			'unsupported-callback'?: () => void;
 		}
 	): string | undefined;
 	reset(widgetId: string): void;

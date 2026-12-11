@@ -8,7 +8,7 @@
 	import type { RemoteForm, RemoteFormInput, RemoteQueryUpdate } from '$app/server';
 	import type { StandardSchemaV1 } from '@standard-schema/spec';
 	import type { FormResult } from '@zeyolabs/kit/utils/form';
-	import type { Snippet } from 'svelte';
+	import type { ComponentProps, Snippet } from 'svelte';
 
 	import { Reauth } from '@zeyolabs/kit/auth/reauth';
 	import { tick } from 'svelte';
@@ -18,6 +18,7 @@
 
 	import { setFormChangeListener } from './field-view.svelte.js';
 	import { setFormContext } from './form-context';
+	import FormTurnstile from './FormTurnstile.svelte';
 
 	/** How long a submit may be in flight before warning the user their connection is slow. */
 	const SLOW_SUBMIT_MS = 4000;
@@ -50,6 +51,12 @@
 		pending?: boolean;
 		reset?: boolean;
 		schema: StandardSchemaV1<Input, unknown>;
+		/**
+		 * Cloudflare Turnstile bot check: the form renders the widget after its children, puts the
+		 * token in the hidden `field`, holds a submit until the token is in and gets a fresh one after
+		 * each submit. `action` must match the one the server verifies.
+		 */
+		turnstile?: { action: string; field: keyof Input & string; siteKey: string };
 		/** Queries the client asks the server to refresh in the same request (single-flight). */
 		updates?: RemoteQueryUpdate[];
 		/**
@@ -77,6 +84,7 @@
 		pending = $bindable(false),
 		reset = true,
 		schema,
+		turnstile,
 		updates = [],
 		validateOn = 'input',
 	}: Props = $props();
@@ -276,4 +284,13 @@
 		<input {...remote.fields[name].as('hidden', value)} />
 	{/each}
 	{@render children?.(formElement)}
+	{#if turnstile}
+		<FormTurnstile
+			action={turnstile.action}
+			field={remote.fields[turnstile.field] as unknown as ComponentProps<
+				typeof FormTurnstile
+			>['field']}
+			siteKey={turnstile.siteKey}
+		/>
+	{/if}
 </form>
