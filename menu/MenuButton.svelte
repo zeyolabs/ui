@@ -14,7 +14,7 @@
 <script lang="ts">
 	import type { ComponentProps, Snippet } from 'svelte';
 
-	import { ChevronDown } from '@lucide/svelte';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import { Button } from '@zeyolabs/ui/form';
 	import Popover from '@zeyolabs/ui/popover/Popover.svelte';
 

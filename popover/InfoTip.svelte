@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { Info } from '@lucide/svelte';
+	import Info from '@lucide/svelte/icons/info';
 
 	// A small info icon whose tooltip shows on hover or keyboard focus. Meant for a short
 	// explanation next to a label or column header. `align` picks which edge of the icon the

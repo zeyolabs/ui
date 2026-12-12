@@ -1,7 +1,9 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { ChevronDown, ChevronsUpDown, ChevronUp } from '@lucide/svelte';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
+	import ChevronUp from '@lucide/svelte/icons/chevron-up';
+	import ChevronsUpDown from '@lucide/svelte/icons/chevrons-up-down';
 	import { getContext } from 'svelte';
 
 	let {

@@ -10,7 +10,7 @@
 	import type { Page } from '@sveltejs/kit';
 	import type { Snippet } from 'svelte';
 
-	import { House } from '@lucide/svelte';
+	import House from '@lucide/svelte/icons/house';
 	import { Button } from '@zeyolabs/ui/form';
 
 	let {

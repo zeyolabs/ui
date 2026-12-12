@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Check, Search } from '@lucide/svelte';
+	import Check from '@lucide/svelte/icons/check';
+	import Search from '@lucide/svelte/icons/search';
 	import { tick } from 'svelte';
 
 	import Input from '../form/primitives/Input.svelte';
