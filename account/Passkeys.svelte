@@ -2,7 +2,7 @@
 	import { invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import KeyRound from '@lucide/svelte/icons/key-round';
-	import Trash2 from '@lucide/svelte/icons/trash-2';
+	import Trash from '@lucide/svelte/icons/trash';
 	import { onMount } from 'svelte';
 
 	import type { PasskeysData } from './types';
@@ -87,7 +87,7 @@
 							title="Remove"
 							type="submit"
 						>
-							<Trash2 size={13} />
+							<Trash size={13} />
 						</button>
 					</form>
 				</li>

@@ -3,7 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
-	import Loader2 from '@lucide/svelte/icons/loader-2';
+	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 	import { Button as ButtonPrimitive } from 'bits-ui';
 
 	type Size = 'sm' | 'xs' | (string & {});
@@ -72,7 +72,7 @@
 		{...restProps}
 	>
 		{#if isPending}
-			<Loader2 class="animate-spin" size={14} />
+			<LoaderCircle class="animate-spin" size={14} />
 			{#if loadingMessage}{loadingMessage}{/if}
 		{:else}
 			{@render children?.()}

@@ -2,26 +2,24 @@
 	import type { Snippet } from 'svelte';
 
 	import { resolve } from '$app/paths';
-	import {
-		BookOpen,
-		Combine,
-		Gauge,
-		Grid2x2,
-		KeyRound,
-		Layers,
-		LayoutGrid,
-		Mail,
-		MessageSquare,
-		Moon,
-		MousePointerClick,
-		Palette,
-		PanelsTopLeft,
-		Sun,
-		Table,
-		Tag,
-		TextCursorInput,
-		Type,
-	} from '@lucide/svelte';
+	import BookOpen from '@lucide/svelte/icons/book-open';
+	import Combine from '@lucide/svelte/icons/combine';
+	import Gauge from '@lucide/svelte/icons/gauge';
+	import Grid2x2 from '@lucide/svelte/icons/grid-2x2';
+	import KeyRound from '@lucide/svelte/icons/key-round';
+	import Layers from '@lucide/svelte/icons/layers';
+	import LayoutGrid from '@lucide/svelte/icons/layout-grid';
+	import Mail from '@lucide/svelte/icons/mail';
+	import MessageSquare from '@lucide/svelte/icons/message-square';
+	import Moon from '@lucide/svelte/icons/moon';
+	import MousePointerClick from '@lucide/svelte/icons/mouse-pointer-click';
+	import Palette from '@lucide/svelte/icons/palette';
+	import PanelsTopLeft from '@lucide/svelte/icons/panels-top-left';
+	import Sun from '@lucide/svelte/icons/sun';
+	import Table from '@lucide/svelte/icons/table';
+	import Tag from '@lucide/svelte/icons/tag';
+	import TextCursorInput from '@lucide/svelte/icons/text-cursor-input';
+	import Type from '@lucide/svelte/icons/type';
 	import SplitShell from '@zeyolabs/ui/layout/SplitShell.svelte';
 	import SidebarButton from '@zeyolabs/ui/sidebar/SidebarButton.svelte';
 	import SidebarRail from '@zeyolabs/ui/sidebar/SidebarRail.svelte';

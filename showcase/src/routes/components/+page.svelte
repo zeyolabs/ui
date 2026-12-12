@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { MoreHorizontal } from '@lucide/svelte';
+	import Ellipsis from '@lucide/svelte/icons/ellipsis';
 	import { slugify } from '@zeyolabs/kit/utils/strings/normalize';
 	import Badge from '@zeyolabs/ui/badge/Badge.svelte';
 	import PromoBadge from '@zeyolabs/ui/badge/PromoBadge.svelte';
@@ -297,7 +297,7 @@
 		<ComponentTile name="Popover" href={overlays('Popover')}>
 			<div class="popover-anchor">
 				<Button onclick={() => (popoverOpen = !popoverOpen)} variant="secondary">
-					<MoreHorizontal size={13} /> Options
+					<Ellipsis size={13} /> Options
 				</Button>
 				<Popover width={160} bind:open={popoverOpen}>
 					<button class="popover-item" onclick={() => (popoverOpen = false)} type="button">

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Loader2 from '@lucide/svelte/icons/loader-2';
+	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 
 	import type { FieldIssue } from '../form/field-view.svelte.js';
 
@@ -122,7 +122,7 @@
 				<p class="form-description">Please complete the security check above to continue.</p>
 			{:else}
 				<p class="form-description status">
-					<Loader2 class="animate-spin" size={14} />
+					<LoaderCircle class="animate-spin" size={14} />
 					{form?.queued
 						? 'Finishing a quick security check, then continuing…'
 						: 'Running a quick security check…'}

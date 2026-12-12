@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Mail } from '@lucide/svelte';
+	import Mail from '@lucide/svelte/icons/mail';
 	import { Button, Combobox, Form } from '@zeyolabs/ui/form';
 	import {
 		CheckboxField,

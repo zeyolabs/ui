@@ -25,15 +25,15 @@ export default config(
 	},
 	{
 		// Apps keep @zeyolabs/ui out of Vite's dep pre-bundler, so in dev a barrel import loads every
-		// lucide icon as its own module (~1,700 requests; browsers drop some). The showcase is an app.
+		// lucide icon as its own module (~1,700 requests; browsers drop some).
 		files: ['**/*.svelte', '**/*.ts'],
-		ignores: ['showcase/**'],
 		rules: {
 			'no-restricted-imports': [
 				'error',
 				{
 					paths: [
 						{
+							allowTypeImports: true,
 							message: "Import one icon: `import Search from '@lucide/svelte/icons/search'`.",
 							name: '@lucide/svelte',
 						},

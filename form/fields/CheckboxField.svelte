@@ -3,7 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import type { ZodType } from 'zod';
 
-	import CheckIcon from '@lucide/svelte/icons/check';
+	import Check from '@lucide/svelte/icons/check';
 	import { Checkbox } from 'bits-ui';
 
 	import { createFormView, createLocalCheckboxView, type FieldView } from '../field-view.svelte.js';
@@ -66,7 +66,7 @@
 		>
 			{#snippet children({ checked: isChecked })}
 				{#if isChecked}
-					<CheckIcon class="form-checkbox-icon" />
+					<Check class="form-checkbox-icon" />
 				{/if}
 			{/snippet}
 		</Checkbox.Root>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PercentageRingSize } from '@zeyolabs/ui/percentage-ring/types';
 
-	import { Mail } from '@lucide/svelte';
+	import Mail from '@lucide/svelte/icons/mail';
 	import Card from '@zeyolabs/ui/card/Card.svelte';
 	import CardBody from '@zeyolabs/ui/card/CardBody.svelte';
 	import CardFooter from '@zeyolabs/ui/card/CardFooter.svelte';

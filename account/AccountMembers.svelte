@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Trash2 from '@lucide/svelte/icons/trash-2';
+	import Trash from '@lucide/svelte/icons/trash';
 	import UserPlus from '@lucide/svelte/icons/user-plus';
 	import { toast } from 'svelte-sonner';
 
@@ -75,7 +75,7 @@
 							size="sm"
 							variant="ghost-destructive"
 						>
-							<Trash2 size={13} />
+							<Trash size={13} />
 						</Button>
 					{:else}
 						<Badge color={member.policy === 'owner' ? 'purple' : 'secondary'}>
