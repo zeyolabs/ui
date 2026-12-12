@@ -1,6 +1,7 @@
 <!-- Simple page control: Prev · "Page X of Y" · Next. Hidden when only one page. -->
 <script lang="ts">
-	import { ChevronLeft, ChevronRight } from '@lucide/svelte';
+	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
+	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import { Button } from '@zeyolabs/ui/form';
 
 	let {

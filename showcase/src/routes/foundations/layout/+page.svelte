@@ -1,5 +1,7 @@
 <script lang="ts">
-	import { House, Settings, Users } from '@lucide/svelte';
+	import House from '@lucide/svelte/icons/house';
+	import Settings from '@lucide/svelte/icons/settings';
+	import Users from '@lucide/svelte/icons/users';
 	import Card from '@zeyolabs/ui/card/Card.svelte';
 	import Button from '@zeyolabs/ui/form/Button.svelte';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';

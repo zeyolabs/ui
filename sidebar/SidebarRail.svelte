@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { PanelLeftClose, PanelLeftOpen } from '@lucide/svelte';
+	import PanelLeftClose from '@lucide/svelte/icons/panel-left-close';
+	import PanelLeftOpen from '@lucide/svelte/icons/panel-left-open';
 	import { setContext } from 'svelte';
 
 	import { RAIL_KEY, type RailContext } from './rail-context';

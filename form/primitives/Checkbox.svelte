@@ -2,8 +2,8 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 
-	import CheckIcon from '@lucide/svelte/icons/check';
-	import MinusIcon from '@lucide/svelte/icons/minus';
+	import Check from '@lucide/svelte/icons/check';
+	import Minus from '@lucide/svelte/icons/minus';
 	import { Checkbox } from 'bits-ui';
 
 	interface Props extends Omit<HTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -60,9 +60,9 @@
 			>
 				{#snippet children({ checked, indeterminate })}
 					{#if checked}
-						<CheckIcon class="form-checkbox-icon" />
+						<Check class="form-checkbox-icon" />
 					{:else if indeterminate}
-						<MinusIcon class="form-checkbox-icon" />
+						<Minus class="form-checkbox-icon" />
 					{/if}
 				{/snippet}
 			</Checkbox.Root>
@@ -89,9 +89,9 @@
 			>
 				{#snippet children({ checked, indeterminate })}
 					{#if checked}
-						<CheckIcon class="form-checkbox-icon" />
+						<Check class="form-checkbox-icon" />
 					{:else if indeterminate}
-						<MinusIcon class="form-checkbox-icon" />
+						<Minus class="form-checkbox-icon" />
 					{/if}
 				{/snippet}
 			</Checkbox.Root>

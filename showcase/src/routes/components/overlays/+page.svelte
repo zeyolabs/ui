@@ -1,5 +1,8 @@
 <script lang="ts">
-	import { FileUp, Link, ListFilter, MoreHorizontal } from '@lucide/svelte';
+	import Ellipsis from '@lucide/svelte/icons/ellipsis';
+	import FileUp from '@lucide/svelte/icons/file-up';
+	import Link from '@lucide/svelte/icons/link';
+	import ListFilter from '@lucide/svelte/icons/list-filter';
 	import ConfirmDialog from '@zeyolabs/ui/dialog/ConfirmDialog.svelte';
 	import Dialog from '@zeyolabs/ui/dialog/Dialog.svelte';
 	import DialogBody from '@zeyolabs/ui/dialog/DialogBody.svelte';
@@ -157,7 +160,7 @@
 >
 	<div class="popover-anchor">
 		<button class="popover-trigger" onclick={() => (popoverOpen = !popoverOpen)} type="button">
-			<MoreHorizontal size={14} />
+			<Ellipsis size={14} />
 			Options
 		</button>
 		<Popover width={190} bind:open={popoverOpen}>

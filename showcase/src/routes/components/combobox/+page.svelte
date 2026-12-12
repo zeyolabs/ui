@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Plus } from '@lucide/svelte';
+	import Plus from '@lucide/svelte/icons/plus';
 	import Boundary from '@zeyolabs/ui/boundary/Boundary.svelte';
 	import { Button, Combobox, ComboboxAction, Form, Option, SelectField } from '@zeyolabs/ui/form';
 	import PageHero from '@zeyolabs/ui/page-hero/PageHero.svelte';

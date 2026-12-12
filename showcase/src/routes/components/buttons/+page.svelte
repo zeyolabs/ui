@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Pencil, Plus, Trash2 } from '@lucide/svelte';
+	import Pencil from '@lucide/svelte/icons/pencil';
+	import Plus from '@lucide/svelte/icons/plus';
+	import Trash from '@lucide/svelte/icons/trash';
 	import { Button } from '@zeyolabs/ui/form';
 	import PageHero from '@zeyolabs/ui/page-hero/PageHero.svelte';
 	import Text from '@zeyolabs/ui/text/Text.svelte';
@@ -64,7 +66,7 @@
 
 <ShowcaseSection
 	code={`<Button icon variant="ghost" aria-label="Edit"><Pencil size={14} /></Button>
-<Button icon size="sm" variant="ghost" aria-label="Delete"><Trash2 size={12} /></Button>`}
+<Button icon size="sm" variant="ghost" aria-label="Delete"><Trash size={12} /></Button>`}
 	description="Square, zero-padding footprint for a single icon child. Combines with size (icon size='small' = 28×28, icon alone = 35×35). Always pair with aria-label — there's no visible text."
 	title="Icon"
 >
@@ -72,7 +74,7 @@
 		<Pencil size={14} />
 	</Button>
 	<Button aria-label="Delete" icon size="sm" variant="ghost">
-		<Trash2 size={12} />
+		<Trash size={12} />
 	</Button>
 	<Button aria-label="Add" icon variant="default">
 		<Plus size={16} />

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Inbox, ListPlus } from '@lucide/svelte';
+	import Inbox from '@lucide/svelte/icons/inbox';
+	import ListPlus from '@lucide/svelte/icons/list-plus';
 	import EmptyState from '@zeyolabs/ui/empty-state/EmptyState.svelte';
 	import { Button } from '@zeyolabs/ui/form';
 	import GroupedGrid from '@zeyolabs/ui/grouped-grid/GroupedGrid.svelte';

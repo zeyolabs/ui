@@ -1,7 +1,7 @@
 <script generics="Input extends RemoteFormInput, T" lang="ts">
 	import type { RemoteForm, RemoteFormInput } from '$app/server';
 
-	import CheckIcon from '@lucide/svelte/icons/check';
+	import Check from '@lucide/svelte/icons/check';
 	import { Checkbox } from 'bits-ui';
 
 	import { type FieldIssue, formChangeListener } from '../field-view.svelte.js';
@@ -63,7 +63,7 @@
 			>
 				{#snippet children({ checked })}
 					{#if checked}
-						<CheckIcon class="form-checkbox-icon" />
+						<Check class="form-checkbox-icon" />
 					{/if}
 				{/snippet}
 			</Checkbox.Root>
