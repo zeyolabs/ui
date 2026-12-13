@@ -1,111 +1,45 @@
-<script generics="Input extends RemoteFormInput, T = string" lang="ts">
-	import type { RemoteForm, RemoteFormInput } from '$app/server';
-	import type { Component, Snippet } from 'svelte';
-	import type { HTMLInputAttributes } from 'svelte/elements';
-	import type { ZodType } from 'zod';
+<script generics="V extends RemoteFormFieldValue" lang="ts">
+	import type { RemoteFormField, RemoteFormFieldValue } from '$app/server';
+	import type { Snippet } from 'svelte';
 
-	import { createFormView, createLocalTextView, type FieldView } from './field-view.svelte.js';
-	import FieldLabel from './FieldLabel.svelte';
-	import UiInput from './primitives/Input.svelte';
+	import Issues from './Issues.svelte';
+	import Label from './Label.svelte';
 
+	/**
+	 * One remote-form field: its label, the control you render, and its issues. Spread the field
+	 * onto any control, e.g. `<Input {...f.as('email')} />`.
+	 */
 	interface Props {
-		/** Native autocapitalize hint — passed through to the underlying <input>. */
-		autocapitalize?: HTMLInputAttributes['autocapitalize'];
-		/** Native autocomplete hint — passed through to the underlying <input>. */
-		autocomplete?: HTMLInputAttributes['autocomplete'];
-		children?: Snippet;
-		/** Extra class(es) merged onto the underlying <input> (in addition to `form-input`). */
+		children: Snippet<[RemoteFormField<V>]>;
 		class?: string;
-		/** Passed through to the underlying <input>. */
-		disabled?: HTMLInputAttributes['disabled'];
-		/** When omitted the field is standalone — controlled via `bind:value`. */
-		form?: Omit<RemoteForm<Input, unknown>, 'for'> | RemoteForm<Input, unknown>;
-		icon?: Component;
-		/** Mobile keyboard hint (e.g. 'numeric', 'decimal') — passed through to the underlying <input>. */
-		inputmode?: HTMLInputAttributes['inputmode'];
-		name: keyof Input & string;
-		/** Standalone only — fired on the native `change` event. */
-		onChange?: (value: T) => void;
-		/** Standalone only — fired on every keystroke. */
-		onInput?: (value: T) => void;
-		/** Raw native keydown — passed through to the underlying <input> (e.g. Enter-to-submit). */
-		onkeydown?: HTMLInputAttributes['onkeydown'];
+		description?: string;
+		field: RemoteFormField<V>;
+		/** Several inputs in one field (checkbox group, radios): a fieldset instead of a label. */
+		group?: boolean;
+		inline?: boolean;
+		label?: Snippet | string;
+		labelEnd?: Snippet;
+		labelFirst?: boolean;
 		optional?: boolean;
-		placeholder?: string;
-		/** Standalone only — optional per-field validation. */
-		schema?: ZodType;
-		/** Native spellcheck hint — passed through to the underlying <input>. */
-		spellcheck?: HTMLInputAttributes['spellcheck'];
-		type: string;
-		/** Standalone only — bound value when no `form` is provided. */
-		value?: T;
 	}
 
 	let {
-		autocapitalize,
-		autocomplete,
 		children,
 		class: className,
-		disabled,
-		form,
-		icon,
-		inputmode,
-		name,
-		onChange,
-		onInput,
-		onkeydown,
-		optional,
-		placeholder,
-		schema,
-		spellcheck,
-		type,
-		value = $bindable(),
+		description,
+		field,
+		group = false,
+		inline = false,
+		label,
+		labelEnd,
+		labelFirst = false,
+		optional = false,
 	}: Props = $props();
-
-	// `form`, `name` and `type` are fixed for a field instance; reading them once is intended.
-	// `as()` is reached only via the `form` branch, so the standalone path never calls it.
-	// svelte-ignore state_referenced_locally
-	const view: FieldView = form
-		? createFormView(form, name, type)
-		: createLocalTextView<T>({
-				get: () => value as T,
-				name,
-				onChange,
-				onInput,
-				schema,
-				write: (v) => (value = v),
-			});
-
-	const required = $derived(!optional);
-
-	// With a label the asterisk carries the required/optional cue. Without one,
-	// required fields just show the placeholder; optional fields get an (Optional)
-	// suffix so the cue reads naturally after the placeholder text.
-	const displayPlaceholder = $derived(
-		children || required ? placeholder : placeholder ? `${placeholder} (Optional)` : '(Optional)'
-	);
 </script>
 
-<div class="form-field">
-	{#if children}
-		<FieldLabel for={view.attrs.name} {required}>{@render children()}</FieldLabel>
-	{/if}
-	<UiInput
-		id={view.attrs.name}
-		class={className}
-		{autocapitalize}
-		{autocomplete}
-		{disabled}
-		{icon}
-		{inputmode}
-		{onkeydown}
-		placeholder={displayPlaceholder}
-		{required}
-		{spellcheck}
-		{type}
-		{...view.attrs}
-	/>
-	{#each view.issues() as issue, i (i)}
-		<p class="form-error">{issue.message}</p>
-	{/each}
+<div class={className}>
+	<Label {description} {group} {inline} {label} {labelEnd} {labelFirst} {optional}>
+		{@render children(field)}
+	</Label>
+	<Issues indented={inline && !labelFirst} issues={field.issues()} />
 </div>

@@ -97,7 +97,6 @@
 		"./filter/filter-draft.svelte": "./filter/filter-draft.svelte.ts",
 		"./filter/*": "./filter/*",
 		"./form": "./form/index.ts",
-		"./form/fields": "./form/fields/index.ts",
 		"./form/primitives": "./form/primitives/index.ts",
 		"./form/*": "./form/*",
 		"./menu/*": "./menu/*",

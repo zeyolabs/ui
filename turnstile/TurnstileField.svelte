@@ -1,7 +1,7 @@
 <script lang="ts">
-	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
+	import type { RemoteFormIssue } from '$app/server';
 
-	import type { FieldIssue } from '../form/field-view.svelte.js';
+	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 
 	import { getFormContext } from '../form/form-context';
 	import { loadTurnstile, type TurnstileApi } from './load';
@@ -21,7 +21,7 @@
 		action: string;
 		field: {
 			as(type: 'hidden', value: string): Record<string, unknown>;
-			issues(): FieldIssue[] | undefined;
+			issues(): RemoteFormIssue[] | undefined;
 		};
 		siteKey: string;
 	} = $props();

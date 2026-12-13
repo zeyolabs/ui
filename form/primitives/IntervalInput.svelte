@@ -1,11 +1,9 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
-
 	import { untrack } from 'svelte';
 
-	import FieldLabel from '../FieldLabel.svelte';
-	import NumberField from './NumberField.svelte';
-	import SelectField from './SelectField.svelte';
+	import { emitInput, onFormReset } from './emit';
+	import Input from './Input.svelte';
+	import Select from './Select.svelte';
 
 	export type IntervalUnit = 'days' | 'hours' | 'minutes';
 
@@ -36,31 +34,37 @@
 		return { amount: Math.round(totalSeconds / UNIT_SECONDS[fallback]), unit: fallback };
 	}
 
+	/**
+	 * An amount plus a unit, as seconds. In a remote form spread the field:
+	 * `<IntervalInput {...f.as('number')} />`; on its own use `bind:value`.
+	 */
 	let {
-		children,
+		'aria-invalid': ariaInvalid,
 		disabled = false,
+		id,
 		name,
-		optional,
+		type: _type,
 		units = ['days', 'hours', 'minutes'],
 		value = $bindable(0),
 	}: {
-		children?: Snippet;
+		'aria-invalid'?: 'false' | 'true' | boolean;
 		disabled?: boolean;
-		/** Renders a hidden `<input>` under this name (the composed seconds value) so a real
-		 *  `<Form>` picks it up on submit — omit for pure standalone `bind:value` use. */
+		id?: string;
+		/** Set by `f.as('number')`: submits the seconds through a hidden input. */
 		name?: string;
-		optional?: boolean;
+		/** Set by `f.as('number')`; ignored. */
+		type?: string;
 		/** Which units are offered, coarsest first (last one is the fallback when a value
 		 *  doesn't divide evenly). Default: days/hours/minutes. */
 		units?: IntervalUnit[];
 		/** The composed interval, in seconds. */
-		value?: number;
+		value?: number | string;
 	} = $props();
 
 	// `untrack` — only the initial `value` seeds the split; after that, local edits are the
 	// source of truth and push back out via the `$effect` below (same seed-in/push-out shape as
 	// `WarmupFields.svelte`'s local warmup state).
-	const seeded = untrack(() => secondsToParts(value, units));
+	const seeded = untrack(() => secondsToParts(Number(value) || 0, units));
 	let amount = $state(seeded.amount);
 	let unit = $state<IntervalUnit>(seeded.unit);
 
@@ -69,32 +73,46 @@
 	});
 
 	const seconds = $derived(Math.max(0, Math.trunc(amount || 0)) * UNIT_SECONDS[unit]);
+	let hidden = $state<HTMLInputElement>();
 	$effect(() => {
+		if (Number(value) === seconds) return;
 		value = seconds;
+		if (name) emitInput(() => hidden);
 	});
-
-	const fieldId = $derived(name ?? 'interval');
 </script>
 
-<div class="form-field">
-	{#if children}
-		<FieldLabel for="{fieldId}_amount" required={!optional}>{@render children()}</FieldLabel>
-	{/if}
-	<div class="flex gap-2">
-		<div class="w-24">
-			<NumberField name="{fieldId}_amount" {disabled} bind:value={amount} />
-		</div>
-		<div class="min-w-0 flex-1">
-			<SelectField
-				name="{fieldId}_unit"
-				getLabel={(u) => UNIT_LABELS[u]}
-				items={units}
-				placeholder="Unit…"
-				bind:value={unit}
-			/>
-		</div>
+<div class="flex gap-2">
+	<div class="w-24">
+		<Input
+			{id}
+			aria-invalid={ariaInvalid}
+			{disabled}
+			inputmode="numeric"
+			min="0"
+			type="number"
+			bind:value={() => String(amount), (v) => (amount = Number(v) || 0)}
+		/>
 	</div>
-	{#if name}
-		<input {name} type="hidden" value={seconds} />
-	{/if}
+	<div class="min-w-0 flex-1">
+		<Select
+			{disabled}
+			getLabel={(u) => UNIT_LABELS[u]}
+			items={units}
+			placeholder="Unit…"
+			bind:value={unit}
+		/>
+	</div>
 </div>
+{#if name}
+	<input
+		bind:this={hidden}
+		{name}
+		{@attach onFormReset(() => {
+			amount = seeded.amount;
+			unit = seeded.unit;
+			value = seeded.amount * UNIT_SECONDS[seeded.unit];
+		})}
+		type="hidden"
+		value={seconds}
+	/>
+{/if}

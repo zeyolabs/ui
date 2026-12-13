@@ -1,14 +1,10 @@
-<script generics="Input extends RemoteFormInput" lang="ts">
-	import type { RemoteForm, RemoteFormInput } from '$app/server';
+<script lang="ts">
 	import type Quill from 'quill';
-	import type { Snippet } from 'svelte';
-	import type { ZodType } from 'zod';
 
 	import 'quill/dist/quill.snow.css';
 	import { onDestroy, onMount } from 'svelte';
 
-	import { createFormView, createLocalTextView, type FieldView } from '../field-view.svelte.js';
-	import FieldLabel from '../FieldLabel.svelte';
+	import { emitInput } from './emit';
 
 	const DEFAULT_TOOLBAR = [
 		['bold', 'italic', 'underline'],
@@ -16,64 +12,48 @@
 		[{ list: 'ordered' }, { list: 'bullet' }],
 	];
 
+	/**
+	 * A rich-text (HTML) editor. In a remote form spread the field: `<RichTextInput
+	 * {...f.as('text')} />` inside `<Field group>` (its toolbar buttons can't sit in a `<label>`);
+	 * on its own use `bind:value`.
+	 */
 	interface Props {
-		children?: Snippet;
+		'aria-invalid'?: 'false' | 'true' | boolean;
 		class?: string;
-		form?: Omit<RemoteForm<Input, unknown>, 'for'> | RemoteForm<Input, unknown>;
-		invalid?: boolean;
-		/** Editor content area height in px — additive with the toolbar row and Quill's own ~24px
-		 *  vertical editor padding, not the field's total visible height. */
+		/** Editor content area height in px, not counting the toolbar and Quill's padding. */
 		minHeight?: number;
-		name: keyof Input & string;
+		/** Set by `f.as('text')`: submits the HTML through a hidden input. */
+		name?: string;
 		onChange?: (value: string) => void;
-		onInput?: (value: string) => void;
 		/** Fired once Quill's toolbar DOM exists — mount an extra control group into it (e.g. a
 		 *  variable-insert menu). The caller owns that mount's lifecycle. `api.insertText` inserts
 		 *  at the current cursor (falling back to end-of-document), for a menu action to call. */
 		onToolbarReady?: (toolbarEl: HTMLElement, api: { insertText: (text: string) => void }) => void;
-		optional?: boolean;
 		placeholder?: string;
-		schema?: ZodType;
 		toolbar?: unknown[];
-		value?: string;
+		value?: number | string;
 	}
 
 	let {
-		children,
+		'aria-invalid': ariaInvalid,
 		class: className,
-		form,
-		invalid = false,
 		minHeight = 280,
 		name,
 		onChange,
-		onInput,
 		onToolbarReady,
-		optional,
 		placeholder = 'Start writing…',
-		schema,
 		toolbar = DEFAULT_TOOLBAR,
 		value = $bindable(''),
 	}: Props = $props();
 
-	// `as('text')` is reached only via the `form` branch; standalone uses local state. Quill's
-	// contenteditable div isn't a native form control, so unlike TextField/MessageField this view
-	// is never spread onto anything — only `.name`/`.value`/`.issues()` are read, and `.set()` is
-	// called manually from Quill's own `text-change` event (same pattern SwitchField/SliderField
-	// use for their non-native bits-ui controls).
-	// svelte-ignore state_referenced_locally
-	const view: FieldView = form
-		? createFormView(form, name, 'text')
-		: createLocalTextView<string>({
-				get: () => value,
-				name,
-				onChange,
-				onInput,
-				schema,
-				write: (v) => (value = v),
-			});
+	const showInvalid = $derived(ariaInvalid === true || ariaInvalid === 'true');
+	let hidden = $state<HTMLInputElement>();
 
-	const required = $derived(!optional);
-	const showInvalid = $derived(invalid || view.issues().length > 0);
+	function set(html: string) {
+		value = html;
+		onChange?.(html);
+		if (name) emitInput(() => hidden);
+	}
 
 	let editorEl: HTMLDivElement | undefined = $state();
 	let quill: Quill | undefined;
@@ -86,18 +66,18 @@
 	function handleReset() {
 		if (!quill) return;
 		quill.setText('');
-		view.set('');
+		set('');
 	}
 
 	onMount(() => {
-		// Capture synchronously, same as MessageField: `editorEl` is reactive `$state`, and
+		// Capture synchronously, as a textarea would: `editorEl` is reactive `$state`, and
 		// re-reading it after the `await` below (once this component may already have been torn
 		// down by a parent `{#key}`) could hand Quill a stale/undefined value, which throws
 		// "Invalid Quill container".
 		const target = editorEl;
 		if (!target) return;
-		const initialValue = view.attrs.value as string | undefined;
-		if (form) {
+		const initialValue = String(value ?? '');
+		if (name) {
 			formEl = target.closest('form');
 			formEl?.addEventListener('reset', handleReset);
 		}
@@ -114,7 +94,7 @@
 			if (initialValue) quill.clipboard.dangerouslyPasteHTML(initialValue);
 			quill.on('text-change', (_delta, _old, source) => {
 				if (!quill || source !== 'user') return;
-				view.set(quill.root.innerHTML);
+				set(quill.root.innerHTML);
 			});
 			const toolbarEl = (quill.getModule('toolbar') as { container: HTMLElement }).container;
 			onToolbarReady?.(toolbarEl, {
@@ -136,30 +116,16 @@
 	});
 </script>
 
-<div class={['form-field', className]}>
-	{#if children}
-		<FieldLabel for={view.attrs.name as string} {required}>{@render children()}</FieldLabel>
-	{/if}
-	<div
-		style={`--rtf-min-height: ${minHeight}px`}
-		class={['rich-text-field', showInvalid && 'rich-text-field-invalid']}
-	>
-		<div bind:this={editorEl}></div>
-	</div>
-	{#if form}
-		<!-- Quill's contenteditable div doesn't participate in native FormData submission the way
-		     a real <textarea> does — mirror the current value into a hidden input so <Form>'s
-		     native form submit actually carries it. -->
-		<input
-			name={view.attrs.name as string}
-			type="hidden"
-			value={(view.attrs.value as string) ?? ''}
-		/>
-	{/if}
-	{#each view.issues() as issue (`${issue.path}`)}
-		<p class="form-error">{issue.message}</p>
-	{/each}
+<div
+	style={`--rtf-min-height: ${minHeight}px`}
+	class={['rich-text-field', showInvalid && 'rich-text-field-invalid', className]}
+>
+	<div bind:this={editorEl}></div>
 </div>
+{#if name}
+	<!-- Quill's editor isn't a form control, so the HTML is mirrored into a hidden input. -->
+	<input bind:this={hidden} {name} type="hidden" value={value ?? ''} />
+{/if}
 
 <style>
 	/* Stacks whatever Quill puts in here (toolbar + editor container land as flush siblings

@@ -9,8 +9,10 @@
 	import Boundary from '../boundary/Boundary.svelte';
 	import Card from '../card/Card.svelte';
 	import Button from '../form/Button.svelte';
-	import { EmailField, SelectField } from '../form/fields/index';
+	import Field from '../form/Field.svelte';
 	import Form from '../form/Form.svelte';
+	import { isLoading } from '../form/isLoading';
+	import Input from '../form/primitives/Input.svelte';
 	import Select from '../form/primitives/Select.svelte';
 	import SkeletonText from '../skeleton/SkeletonText.svelte';
 	import Span from '../text/Span.svelte';
@@ -113,20 +115,26 @@
 
 		{#if data.can.invite}
 			<Form class="account-invite" form={api.invite} schema={api.inviteSchema}>
-				<EmailField name="email" form={api.invite} placeholder="name@example.com">
-					Invite by email
-				</EmailField>
-				<SelectField
-					name="policy"
-					form={api.invite}
-					getKey={(p: PolicyOption) => p.key}
-					getLabel={(p: PolicyOption) => p.name}
-					getValue={(p: PolicyOption) => p.key}
-					items={assignable}
-					label="Policy"
-					placeholder="Choose a policy"
-				/>
-				<Button form={api.invite}><UserPlus size={14} /> Invite</Button>
+				<Field field={api.invite.fields.email} label="Invite by email">
+					{#snippet children(f)}
+						<Input {...f.as('email')} autocomplete="email" placeholder="name@example.com" />
+					{/snippet}
+				</Field>
+				<Field field={api.invite.fields.policy} label="Policy">
+					{#snippet children(f)}
+						<Select
+							{...f.as('select')}
+							getKey={(p: PolicyOption) => p.key}
+							getLabel={(p: PolicyOption) => p.name}
+							getValue={(p: PolicyOption) => p.key}
+							items={assignable}
+							placeholder="Choose a policy"
+						/>
+					{/snippet}
+				</Field>
+				<Button loading={isLoading(api.invite)} type="submit">
+					<UserPlus size={14} /> Invite
+				</Button>
 			</Form>
 		{/if}
 	</Card>

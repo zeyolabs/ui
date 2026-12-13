@@ -26,7 +26,7 @@
 	const resolvedLabel = $derived(label ?? key);
 
 	const ctx = getContext<SelectFieldContext>(SELECT_FIELD_CONTEXT);
-	// Registers this option's rich content against its key so the parent `<SelectField>` can
+	// Registers this option's rich content against its key so the parent `<Combobox>` can
 	// re-render the SAME snippet as the closed-trigger display when this option is selected —
 	// called synchronously at init (not inside `$effect`, which only runs post-mount and would
 	// flash the placeholder for one frame on first render). `<Option>` is a static declaration
