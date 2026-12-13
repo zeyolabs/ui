@@ -1,21 +1,23 @@
 <script lang="ts">
 	import Mail from '@lucide/svelte/icons/mail';
-	import { Button, Combobox, Form } from '@zeyolabs/ui/form';
 	import {
-		CheckboxField,
-		CheckboxGroupField,
-		EmailField,
-		FileField,
-		MessageField,
-		MobileField,
-		NumberField,
+		Button,
+		Checkbox,
+		CheckboxGroup,
+		Combobox,
+		Field,
+		FileInput,
+		Form,
+		Input,
+		isLoading,
+		MobileInput,
 		Option,
-		RadioField,
-		SelectField,
-		SwitchField,
-		TextField,
-	} from '@zeyolabs/ui/form/fields';
-	import { Input, SearchBar } from '@zeyolabs/ui/form/primitives';
+		Radio,
+		SearchBar,
+		Select,
+		Switch,
+		TextArea,
+	} from '@zeyolabs/ui/form';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
 	import Stack from '@zeyolabs/ui/layout/Stack.svelte';
 	import PageHero from '@zeyolabs/ui/page-hero/PageHero.svelte';
@@ -36,6 +38,7 @@
 		value,
 	}));
 
+	const f = demoContactForm.fields;
 	let plan = $state<string | undefined>('growth');
 	let priority = $state<string | undefined>('normal');
 	const priorityOptions = [
@@ -76,88 +79,101 @@
 </ShowcaseSection>
 
 <ShowcaseSection
-	code={`<Form form={demoContactForm} schema={DemoContactSchema}>
-  <TextField name="name" form={demoContactForm}>Name</TextField>
-  <EmailField name="email" form={demoContactForm}>Email</EmailField>
-  <MobileField name="mobile" form={demoContactForm} optional>Mobile (optional)</MobileField>
-  <SelectField
-    name="topic"
-    form={demoContactForm}
-    getKey={(opt) => opt.value}
-    getLabel={(opt) => opt.label}
-    getValue={(opt) => opt.value}
-    items={topicOptions}
-    label="Topic"
-    placeholder="Topic"
-  />
-  <NumberField name="seats" form={demoContactForm} optional>Seats (optional)</NumberField>
-  <MessageField name="message" form={demoContactForm} optional>Message (optional)</MessageField>
-  <SwitchField name="urgent" form={demoContactForm} optional variant="onoff">Urgent</SwitchField>
-  <CheckboxField name="subscribe" form={demoContactForm} optional>Subscribe to updates</CheckboxField>
-  <Button form={demoContactForm}>Send</Button>
+	code={`<!-- f = demoContactForm.fields -->
+<Form form={demoContactForm} schema={DemoContactSchema}>
+  <Field field={f.name} label="Name">
+    {#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+  </Field>
+  <Field field={f.mobile} label="Mobile" optional>
+    {#snippet children(field)}<MobileInput {...field.as('text')} />{/snippet}
+  </Field>
+  <Field field={f.topic} label="Topic">
+    {#snippet children(field)}
+      <Select {...field.as('select')} getKey={(o) => o.value} getLabel={(o) => o.label}
+        items={topicOptions} placeholder="Topic" />
+    {/snippet}
+  </Field>
+  <Field field={f.urgent} inline label="Urgent" labelFirst optional>
+    {#snippet children(field)}<Switch {...field.as('checkbox')} variant="onoff" />{/snippet}
+  </Field>
+  <Field field={f.interests} group label="Interested in">
+    {#snippet children(field)}
+      <CheckboxGroup {...field.as('select multiple')} items={DEMO_INTERESTS} />
+    {/snippet}
+  </Field>
+  <Button loading={isLoading(demoContactForm)} type="submit">Send</Button>
 </Form>`}
-	description="<Form> + field components + <Button form>, wired to src/lib/remote/demo.remote.ts. The success message is toasted automatically — no onSuccess wiring needed just to surface it. Field schemas come from @zeyolabs/kit/utils/form (formText, formEmail, nullable(...), …), never raw zod."
+	description="Every control is a primitive inside <Field>: the snippet gets the remote-form field, and the primitive takes its .as(...) spread. Field adds the label, required star and issues. The submit button is type='submit' with loading set to isLoading(form). Wired to src/lib/remote/demo.remote.ts; the success message is toasted automatically."
 	title="A complete form"
 >
 	<Form class="demo-form" form={demoContactForm} schema={DemoContactSchema}>
-		<TextField name="name" form={demoContactForm} placeholder="Jane Doe">Name</TextField>
-		<EmailField name="email" form={demoContactForm} placeholder="jane@company.com">
-			Email
-		</EmailField>
-		<MobileField name="mobile" form={demoContactForm} optional>Mobile (optional)</MobileField>
-		<SelectField
-			name="topic"
-			form={demoContactForm}
-			getKey={(opt) => opt.value}
-			getLabel={(opt) => opt.label}
-			getValue={(opt) => opt.value}
-			items={topicOptions}
-			label="Topic"
-			placeholder="Topic"
-		/>
-		<NumberField name="seats" form={demoContactForm} optional placeholder="e.g. 5">
-			Seats (optional)
-		</NumberField>
-		<MessageField name="message" form={demoContactForm} optional placeholder="Anything else?">
-			Message (optional)
-		</MessageField>
-		<SwitchField name="urgent" form={demoContactForm} optional variant="onoff">Urgent</SwitchField>
-		<CheckboxField name="subscribe" form={demoContactForm} optional>
-			Subscribe to updates
-		</CheckboxField>
-		<CheckboxGroupField
-			name="interests"
-			form={demoContactForm}
-			getKey={(i) => i}
-			getLabel={(i) => i[0].toUpperCase() + i.slice(1)}
-			getValue={(i) => i}
-			items={DEMO_INTERESTS}
-			label="Interested in"
-		/>
-		<Button class="mt-1" form={demoContactForm}>Send</Button>
+		<Field field={f.name} label="Name">
+			{#snippet children(field)}<Input {...field.as('text')} placeholder="Jane Doe" />{/snippet}
+		</Field>
+		<Field field={f.email} label="Email">
+			{#snippet children(field)}
+				<Input {...field.as('email')} placeholder="jane@company.com" />
+			{/snippet}
+		</Field>
+		<Field field={f.mobile} label="Mobile" optional>
+			{#snippet children(field)}<MobileInput {...field.as('text')} />{/snippet}
+		</Field>
+		<Field field={f.topic} label="Topic">
+			{#snippet children(field)}
+				<Select
+					{...field.as('select')}
+					getKey={(opt) => opt.value}
+					getLabel={(opt) => opt.label}
+					items={topicOptions}
+					placeholder="Topic"
+				/>
+			{/snippet}
+		</Field>
+		<Field field={f.seats} label="Seats" optional>
+			{#snippet children(field)}<Input {...field.as('number')} placeholder="e.g. 5" />{/snippet}
+		</Field>
+		<Field field={f.message} label="Message" optional>
+			{#snippet children(field)}
+				<TextArea {...field.as('text')} placeholder="Anything else?" />
+			{/snippet}
+		</Field>
+		<Field field={f.urgent} inline label="Urgent" labelFirst optional>
+			{#snippet children(field)}<Switch {...field.as('checkbox')} variant="onoff" />{/snippet}
+		</Field>
+		<Field field={f.subscribe} inline label="Subscribe to updates" optional>
+			{#snippet children(field)}<Checkbox {...field.as('checkbox')} />{/snippet}
+		</Field>
+		<Field field={f.interests} group label="Interested in" optional>
+			{#snippet children(field)}
+				<CheckboxGroup
+					{...field.as('select multiple')}
+					getLabel={(i) => i[0].toUpperCase() + i.slice(1)}
+					items={DEMO_INTERESTS}
+				/>
+			{/snippet}
+		</Field>
+		<Button class="mt-1" loading={isLoading(demoContactForm)} type="submit">Send</Button>
 	</Form>
 </ShowcaseSection>
 
 <ShowcaseSection
-	code={`<RadioField name="plan" value="starter" bind:group={plan}>Starter</RadioField>
-<RadioField name="plan" value="growth" bind:group={plan}>Growth</RadioField>
-<RadioField name="plan" value="scale" disabled bind:group={plan}>Scale</RadioField>`}
-	description="@zeyolabs/ui/form/fields: one radio option. Options that share a name form a group, and group holds the selected value, so the options can sit anywhere (a table row, beside other content), not only inside one wrapper. Styled and spaced like CheckboxField."
-	title="RadioField"
+	code={`<Radio name="plan" value="starter" bind:group={plan}>Starter</Radio>
+<Radio name="plan" value="growth" bind:group={plan}>Growth</Radio>
+<Radio name="plan" value="scale" disabled bind:group={plan}>Scale</Radio>`}
+	description="@zeyolabs/ui/form: one radio option. In a remote form spread f.as('radio', value) onto each, inside <Field group>. Options that share a name form a group, and group holds the selected value, so the options can sit anywhere (a table row, beside other content), not only inside one wrapper. Styled and spaced like Checkbox."
+	title="Radio"
 >
 	<Stack gap="sm">
-		<RadioField name="plan" value="starter" bind:group={plan}>Starter</RadioField>
-		<RadioField
+		<Radio name="plan" value="starter" bind:group={plan}>Starter</Radio>
+		<Radio
 			name="plan"
 			description="Rows with the same value count as one lead."
 			value="growth"
 			bind:group={plan}
 		>
 			Growth
-		</RadioField>
-		<RadioField name="plan" disabled value="scale" bind:group={plan}>
-			Scale (not available)
-		</RadioField>
+		</Radio>
+		<Radio name="plan" disabled value="scale" bind:group={plan}>Scale (not available)</Radio>
 		<Text color="secondary" size="sm">Selected: {plan}</Text>
 	</Stack>
 </ShowcaseSection>
@@ -179,15 +195,15 @@
 </ShowcaseSection>
 
 <ShowcaseSection
-	code={`<Combobox name="priorityDemo" placeholder="Priority" bind:value={priority}>
+	code={`<Combobox placeholder="Priority" bind:value={priority}>
   {#each priorityOptions as opt (opt.value)}
     <Option label={opt.label} value={opt.value}>{opt.label}</Option>
   {/each}
 </Combobox>`}
-	description="@zeyolabs/ui/form — type to filter (fuzzy match). See the dedicated Combobox page for multi-select, header/footer snippets, and form-bound usage; SelectField's items/getKey/getLabel/getValue array (also on that page) is the non-searchable alternative."
+	description="@zeyolabs/ui/form — type to filter (fuzzy match). See the dedicated Combobox page for multi-select, header/footer snippets, and form-bound usage; Select's items/getKey/getLabel/getValue array (also on that page) is the non-searchable alternative."
 	title="Combobox"
 >
-	<Combobox name="priorityDemo" placeholder="Priority" bind:value={priority}>
+	<Combobox placeholder="Priority" bind:value={priority}>
 		{#each priorityOptions as opt (opt.value)}
 			<Option label={opt.label} value={opt.value}>{opt.label}</Option>
 		{/each}
@@ -213,7 +229,7 @@ const filtered = $derived(
 </div>
 
 <SearchBar debounce={300} onChange={(v) => (query = v)} placeholder="Debounced (300ms)…" />`}
-	description="@zeyolabs/ui/form/primitives — an Input with a search icon baked in. onChange is required; SearchBar doesn't own the filter state itself, the parent does. Matches render in a Popover anchored underneath — position: fixed, so it overlays the page instead of inline content that pushes everything else down as the result count changes. For a search that hits the server, pass debounce (ms) so onChange waits until typing stops — the second field uses debounce={300}."
+	description="@zeyolabs/ui/form — an Input with a search icon baked in. onChange is required; SearchBar doesn't own the filter state itself, the parent does. Matches render in a Popover anchored underneath — position: fixed, so it overlays the page instead of inline content that pushes everything else down as the result count changes. For a search that hits the server, pass debounce (ms) so onChange waits until typing stops — the second field uses debounce={300}."
 	title="Search"
 >
 	<div class="search-demo">
@@ -246,7 +262,7 @@ const filtered = $derived(
 <ShowcaseSection
 	code={`<Input bind:value placeholder="Plain text" />
 <Input bind:value icon={Mail} placeholder="jane@company.com" type="email" />`}
-	description="The standalone, non-form counterpart to TextField — same .form-input styling, plain bindable value. SearchBar is just this with a Search icon and type='search' baked in. Reach for this for any local-state input a remote form doesn't own (filters, modal-local fields, dynamically-named fields a static Field name can't express)."
+	description="The plain input: inside a Field it takes field.as(...); on its own a plain bindable value. SearchBar is just this with a Search icon and type='search' baked in. Reach for this for any local-state input a remote form doesn't own (filters, modal-local fields, dynamically-named fields a static Field name can't express)."
 	title="Input"
 >
 	<div class="input-demo">
@@ -256,14 +272,14 @@ const filtered = $derived(
 </ShowcaseSection>
 
 <ShowcaseSection
-	code={`<FileField onSelect={(files) => console.log(files)} variant="button" />
-<FileField onSelect={(files) => console.log(files)} variant="dropzone" />`}
+	code={`<FileInput onSelect={(files) => console.log(files)} variant="button" />
+<FileInput onSelect={(files) => console.log(files)} variant="dropzone" />`}
 	description="Not wired to a form — reads the file for client-side use (preview, direct upload to R2, …) instead of submitting through FormData."
-	title="FileField"
+	title="FileInput"
 >
 	<div class="filepicker-demo">
-		<FileField onSelect={() => {}} variant="button">Attachment</FileField>
-		<FileField onSelect={() => {}} variant="dropzone">Attachment (dropzone)</FileField>
+		<FileInput onSelect={() => {}} variant="button" />
+		<FileInput onSelect={() => {}} variant="dropzone" />
 	</div>
 </ShowcaseSection>
 

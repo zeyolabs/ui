@@ -16,7 +16,6 @@
 	import { SvelteSet } from 'svelte/reactivity';
 	import { online } from 'svelte/reactivity/window';
 
-	import { setFormChangeListener } from './field-view.svelte.js';
 	import { setFormContext } from './form-context';
 
 	/** How long a submit may be in flight before warning the user their connection is slow. */
@@ -141,11 +140,6 @@
 		dirty = true;
 		if (validateOn === 'input' || attempted) remote.validate();
 	}
-
-	// bits-ui fields (Switch/Slider/Select) change value via `view.set()` without a
-	// bubbling DOM `input` event, so the `oninput` handler below never sees them.
-	// They notify through this listener instead: same re-validate + dirty as typing.
-	setFormChangeListener(changed);
 
 	// Only submits that reach the server get here: one kit's preflight blocks never runs the
 	// enhance callback. A throwing listener mustn't stop the others.

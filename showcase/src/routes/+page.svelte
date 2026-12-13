@@ -55,7 +55,7 @@
 		{
 			desc: 'Form fields, the <Form> wrapper, file picker, select, and search.',
 			href: resolve('components/forms'),
-			items: ['TextField', 'SelectField', 'Combobox', 'SwitchField', 'FileField'],
+			items: ['Field', 'Input', 'Select', 'Combobox', 'Switch', 'FileInput'],
 			title: 'Forms',
 		},
 	];

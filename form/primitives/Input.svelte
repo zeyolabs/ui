@@ -10,7 +10,8 @@
 		iconPosition?: 'center' | 'top';
 		size?: 'sm';
 		type?: InputType;
-		value?: string;
+		/** `number` too, for a spread `field.as('number')`. */
+		value?: number | string;
 	};
 
 	let {

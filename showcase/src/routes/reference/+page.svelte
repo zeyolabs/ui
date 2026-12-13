@@ -32,19 +32,14 @@
 		{
 			entries: [
 				{
-					component: 'DateField / TimeField / DateRangeField',
-					import: '@zeyolabs/ui/form/fields',
+					component: 'DateRangeInput / DateRangePreset / IntervalInput',
+					import: '@zeyolabs/ui/form',
 					note: 'Built on @internationalized/date — see docs/datetime.md for the CalendarDate/ZonedDateTime convention.',
 				},
 				{
-					component: 'PinField / HexColorField',
-					import: '@zeyolabs/ui/form/fields',
-					note: 'Same Field pattern as TextField/EmailField shown in Components → Forms.',
-				},
-				{
-					component: 'MobileField',
-					import: '@zeyolabs/ui/form/fields',
-					note: 'Country picker with flag and dial code (+44 by default) over libphonenumber-js; submits E.164 and prefills from a stored number.',
+					component: 'ColorInput / RichTextInput / Slider',
+					import: '@zeyolabs/ui/form',
+					note: 'Same Field + snippet + primitive pattern shown in Components → Forms.',
 				},
 			],
 			reason: 'Same Field pattern already shown — not repeated for every variant',
@@ -70,7 +65,7 @@
 				{
 					component: 'DateInput',
 					import: '@zeyolabs/ui/form/primitives',
-					note: 'Raw date input, lower-level than DateField.',
+					note: 'A date input bound to a CalendarDate, for local state.',
 				},
 			],
 			reason: 'Exist and are used elsewhere, just not yet demoed here',

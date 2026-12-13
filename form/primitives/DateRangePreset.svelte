@@ -16,8 +16,8 @@
 	import { Datetime, ServerDt } from '@zeyolabs/kit/utils/datetime';
 	import { untrack } from 'svelte';
 
-	import DateRangeField from './DateRangeField.svelte';
-	import SelectField from './SelectField.svelte';
+	import DateRangeInput from './DateRangeInput.svelte';
+	import Select from './Select.svelte';
 
 	interface Props {
 		/** Preset selected on mount, and used as the fallback if a custom range is invalid.
@@ -92,8 +92,7 @@
 
 <div class="form-daterange-preset flex items-center gap-2">
 	<div class="min-w-40">
-		<SelectField
-			name="rangePreset"
+		<Select
 			getKey={(i) => i.value}
 			getLabel={(i) => i.label}
 			getValue={(i) => i.value}
@@ -104,17 +103,6 @@
 		/>
 	</div>
 	{#if selected === 'custom'}
-		<DateRangeField
-			endName="to"
-			startName="from"
-			bind:startValue={customFrom}
-			bind:endValue={customTo}
-		/>
+		<DateRangeInput bind:startValue={customFrom} bind:endValue={customTo} />
 	{/if}
 </div>
-
-<style>
-	.form-daterange-preset :global(.form-field) {
-		margin: 0;
-	}
-</style>

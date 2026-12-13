@@ -1,5 +1,4 @@
-<script generics="Input extends RemoteFormInput" lang="ts">
-	import type { RemoteForm, RemoteFormInput } from '$app/server';
+<script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 
@@ -9,18 +8,17 @@
 	type Size = 'sm' | 'xs' | (string & {});
 	type Variant = 'default' | 'destructive' | 'ghost' | 'ghost-destructive' | (string & {});
 
-	interface Props extends Omit<HTMLButtonAttributes, 'form'> {
+	interface Props extends HTMLButtonAttributes {
 		children?: Snippet;
 		class?: string;
-		form?: Omit<RemoteForm<Input, unknown>, 'for'> | RemoteForm<Input, unknown>;
 		href?: string;
 		/** Square, zero-padding footprint for a single icon child. Combines with `size`. */
 		icon?: boolean;
+		/** Spinner and disabled, e.g. `loading={isLoading(form)}`. */
 		loading?: boolean;
 		loadingMessage?: string;
 		/** Anchor-only — forwarded only when `href` is set. */
 		rel?: HTMLAnchorAttributes['rel'];
-		reset?: boolean;
 		/** Omit for the default button (`--control-h`, 35px). */
 		size?: Size;
 		/** Anchor-only — forwarded only when `href` is set. */
@@ -33,22 +31,18 @@
 		children,
 		class: className = '',
 		disabled,
-		form,
 		href,
 		icon = false,
 		loading = false,
 		loadingMessage,
 		rel,
-		reset = false,
 		size,
 		target,
-		type: typeProp,
+		type = 'button',
 		variant = 'default',
 		...restProps
 	}: Props = $props();
 
-	const isPending = $derived(form ? form.pending > 0 : loading);
-	const resolvedType = $derived(typeProp ?? (reset ? 'reset' : form ? 'submit' : 'button'));
 	const classes = $derived(`btn ${variant} ${size ?? ''} ${icon ? 'icon' : ''} ${className}`);
 </script>
 
@@ -67,11 +61,11 @@
 	<ButtonPrimitive.Root
 		class={classes}
 		aria-label={ariaLabel}
-		disabled={disabled || isPending}
-		type={resolvedType}
+		disabled={disabled || loading}
+		{type}
 		{...restProps}
 	>
-		{#if isPending}
+		{#if loading}
 			<LoaderCircle class="animate-spin" size={14} />
 			{#if loadingMessage}{loadingMessage}{/if}
 		{:else}

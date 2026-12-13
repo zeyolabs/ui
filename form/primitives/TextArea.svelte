@@ -7,7 +7,8 @@
 		defaultHeight?: number;
 		icon?: Component;
 		resize?: boolean;
-		value?: string;
+		/** `number` too, to take a spread `field.as('text')`. */
+		value?: number | string;
 	};
 
 	let {

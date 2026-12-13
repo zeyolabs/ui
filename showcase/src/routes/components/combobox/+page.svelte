@@ -1,7 +1,16 @@
 <script lang="ts">
 	import Plus from '@lucide/svelte/icons/plus';
 	import Boundary from '@zeyolabs/ui/boundary/Boundary.svelte';
-	import { Button, Combobox, ComboboxAction, Form, Option, SelectField } from '@zeyolabs/ui/form';
+	import {
+		Button,
+		Combobox,
+		ComboboxAction,
+		Field,
+		Form,
+		isLoading,
+		Option,
+		Select,
+	} from '@zeyolabs/ui/form';
 	import PageHero from '@zeyolabs/ui/page-hero/PageHero.svelte';
 	import SkeletonButton from '@zeyolabs/ui/skeleton/SkeletonButton.svelte';
 	import Span from '@zeyolabs/ui/text/Span.svelte';
@@ -28,6 +37,7 @@
 		value,
 	}));
 
+	const cf = demoComboboxForm.fields;
 	let single = $state<string | undefined>(undefined);
 	let multi = $state<string[]>([]);
 	let withChrome = $state<string | undefined>(undefined);
@@ -49,8 +59,8 @@
 
 <PageHero
 	eyebrow="Components"
-	sub="Combobox takes a declarative <Option> list as children; SelectField takes items/getKey/getLabel/getValue (a renderOption snippet covers rich per-item content). Combobox adds search (fuzzy match, as the first row inside the opened panel — the closed trigger is a button showing the selected value/chips as text, same as SelectField), multi-select chips, and header/footer panel snippets; SelectField is the plain, non-searchable version."
-	title="Combobox & SelectField"
+	sub="Combobox takes a declarative <Option> list as children; Select takes items/getKey/getLabel/getValue (a renderOption snippet covers rich per-item content). Combobox adds search (fuzzy match, as the first row inside the opened panel — the closed trigger is a button showing the selected value/chips as text, same as Select), multi-select chips, and header/footer panel snippets; Select is the plain, non-searchable version."
+	title="Combobox & Select"
 />
 
 <ShowcaseSection
@@ -64,8 +74,8 @@
 <!-- 2. Pass multiple + an array to pick several (chips in the trigger). -->
 <Combobox multiple name="stack" placeholder="Add frameworks…" bind:value={stack}>…</Combobox>
 
-<!-- 3. Bind to a remote form with form={...} and the keys are submitted as hidden inputs. -->
-<Combobox name="topic" form={myForm} placeholder="Topic">…</Combobox>
+<!-- 3. In a remote form: inside <Field>, spread the field; the keys are submitted as hidden inputs. -->
+<Combobox {...field.as('select')} placeholder="Topic">…</Combobox>
 
 <!-- 4. Optional extras: header / footer / empty snippets, nullable, bind:open. -->`}
 	description="Closed, a Combobox is a button: it shows the selected label (or the placeholder), or chips when multiple. Click or press Enter / Space / ArrowDown and a panel opens under it, as wide as the trigger. The panel's first row is the search box, then a scrollable option list; header and footer snippets sit above and below. Each <Option> registers itself (key = String(value), plus its label) with the Combobox, which is how it finds the selected label, builds chips, and filters. The children are rendered once more, hidden, while the panel is closed, so every label is known at first render and a pre-selected value never flashes the placeholder. Typing updates a live query and every Option hides itself unless fuzzySearch(query, label) matches (not just substring). The query clears and the search box takes focus every time the panel opens. value is the typed V (a string or number) or V[] when multiple; onchange fires on each pick, and nullable lets picking the current value again clear it. With form + name, the selected key(s) go out as hidden inputs, so it posts like a native select."
@@ -171,7 +181,7 @@
     <ComboboxAction icon={Plus} onclick={requestNewFramework}>Request a framework</ComboboxAction>
   {/snippet}
 </Combobox>`}
-	description="header/footer snippets render inside the panel, above/below the option list — this is the escape hatch SelectField deliberately doesn't have. ComboboxAction is the canonical footer/header action row (icon + label, no hand-rolled button)."
+	description="header/footer snippets render inside the panel, above/below the option list — this is the escape hatch Select deliberately doesn't have. ComboboxAction is the canonical footer/header action row (icon + label, no hand-rolled button)."
 	title="Header & footer"
 >
 	<Combobox name="withChromeDemo" placeholder="Search…" bind:value={withChrome}>
@@ -188,85 +198,95 @@
 </ShowcaseSection>
 
 <ShowcaseSection
-	code={`<Form form={demoComboboxForm} schema={DemoComboboxSchema}>
-  <Combobox name="topic" form={demoComboboxForm} placeholder="Topic">
-    {#each topicOptions as opt}<Option label={opt.label} value={opt.value}>{opt.label}</Option>{/each}
-  </Combobox>
-  <Combobox multiple name="stack" form={demoComboboxForm} placeholder="Stack">
-    {#each frameworkOptions as opt}<Option label={opt.label} value={opt.value}>{opt.label}</Option>{/each}
-  </Combobox>
-  <SelectField
-    name="priority"
-    form={demoComboboxForm}
-    getKey={(opt) => opt.value}
-    getLabel={(opt) => opt.label}
-    getValue={(opt) => opt.value}
-    items={priorityOptions}
-    label="Priority"
-    placeholder="Priority"
-  />
-  <Button form={demoComboboxForm}>Save</Button>
+	code={`<!-- f = demoComboboxForm.fields -->
+<Form form={demoComboboxForm} schema={DemoComboboxSchema}>
+  <Field field={f.topic} label="Topic">
+    {#snippet children(field)}
+      <Combobox {...field.as('select')} placeholder="Topic">
+        {#each topicOptions as opt}<Option label={opt.label} value={opt.value}>{opt.label}</Option>{/each}
+      </Combobox>
+    {/snippet}
+  </Field>
+  <Field field={f.stack} group label="Stack">
+    {#snippet children(field)}
+      <Combobox {...field.as('select multiple')} multiple placeholder="Stack">
+        {#each frameworkOptions as opt}<Option label={opt.label} value={opt.value}>{opt.label}</Option>{/each}
+      </Combobox>
+    {/snippet}
+  </Field>
+  <Field field={f.priority} label="Priority">
+    {#snippet children(field)}
+      <Select {...field.as('select')} getKey={(o) => o.value} getLabel={(o) => o.label}
+        items={priorityOptions} placeholder="Priority" />
+    {/snippet}
+  </Field>
+  <Button loading={isLoading(demoComboboxForm)} type="submit">Save</Button>
 </Form>`}
-	description="Real form submission — Combobox and SelectField plug into the same createFormView/createLocalSelectView machinery (SvelteKit's remote forms already support 'select multiple' natively, no changes needed there)."
+	description="Real form submission: Combobox and Select sit in a <Field> and take the field's .as('select') / .as('select multiple') spread; the picked keys are submitted through hidden inputs."
 	title="Form-bound"
 >
 	<Form class="demo-form" form={demoComboboxForm} schema={DemoComboboxSchema}>
-		<Combobox name="topic" form={demoComboboxForm} label="Topic" placeholder="Topic">
-			{#each topicOptions as opt (opt.value)}
-				<Option label={opt.label} value={opt.value}>{opt.label}</Option>
-			{/each}
-		</Combobox>
-		<Combobox name="stack" form={demoComboboxForm} label="Stack" multiple placeholder="Stack">
-			{#each frameworkOptions as opt (opt.value)}
-				<Option label={opt.label} value={opt.value}>{opt.label}</Option>
-			{/each}
-		</Combobox>
-		<SelectField
-			name="priority"
-			form={demoComboboxForm}
-			getKey={(opt) => opt.value}
-			getLabel={(opt) => opt.label}
-			getValue={(opt) => opt.value}
-			items={priorityOptions}
-			label="Priority"
-			placeholder="Priority"
-		/>
-		<Button class="mt-1" form={demoComboboxForm}>Save</Button>
+		<Field field={cf.topic} label="Topic">
+			{#snippet children(field)}
+				<Combobox {...field.as('select')} placeholder="Topic">
+					{#each topicOptions as opt (opt.value)}
+						<Option label={opt.label} value={opt.value}>{opt.label}</Option>
+					{/each}
+				</Combobox>
+			{/snippet}
+		</Field>
+		<Field field={cf.stack} group label="Stack" optional>
+			{#snippet children(field)}
+				<Combobox {...field.as('select multiple')} multiple placeholder="Stack">
+					{#each frameworkOptions as opt (opt.value)}
+						<Option label={opt.label} value={opt.value}>{opt.label}</Option>
+					{/each}
+				</Combobox>
+			{/snippet}
+		</Field>
+		<Field field={cf.priority} label="Priority">
+			{#snippet children(field)}
+				<Select
+					{...field.as('select')}
+					getKey={(opt) => opt.value}
+					getLabel={(opt) => opt.label}
+					items={priorityOptions}
+					placeholder="Priority"
+				/>
+			{/snippet}
+		</Field>
+		<Button class="mt-1" loading={isLoading(demoComboboxForm)} type="submit">Save</Button>
 	</Form>
 </ShowcaseSection>
 
 <ShowcaseSection
-	code={`<SelectField
-  name="priorityDemo"
+	code={`<Select
   getKey={(opt) => opt.value}
   getLabel={(opt) => opt.label}
   getValue={(opt) => opt.value}
   items={priorityOptions}
-  label="Priority"
   placeholder="Pick a priority"
   bind:value={plainTopic}
 >
   {#snippet renderOption(opt)}
     {opt.value === 'high' ? '🔥 ' : ''}{opt.label}
   {/snippet}
-</SelectField>`}
-	description="The non-searchable option — no form prop here (standalone), but it works form-bound too (see above). renderOption is a plain snippet prop, not a lazily-mounted child, so rich per-item content (the 🔥) renders correctly in both the option row and the closed trigger from first render — same first-render guarantee Combobox gets from rendering its <Option> children once, hidden."
-	title="SelectField — custom option rendering"
+</Select>`}
+	description="The non-searchable option — standalone here with bind:value, and form-bound with the .as('select') spread (see above). renderOption is a plain snippet prop, not a lazily-mounted child, so rich per-item content (the 🔥) renders correctly in both the option row and the closed trigger from first render — same first-render guarantee Combobox gets from rendering its <Option> children once, hidden."
+	title="Select — custom option rendering"
 >
-	<SelectField
-		name="priorityDemo"
+	<Select
 		getKey={(opt) => opt.value}
 		getLabel={(opt) => opt.label}
 		getValue={(opt) => opt.value}
 		items={priorityOptions}
-		label="Priority"
 		placeholder="Pick a priority"
 		bind:value={plainTopic}
 	>
 		{#snippet renderOption(opt)}
 			{opt.value === 'high' ? '🔥 ' : ''}{opt.label}
 		{/snippet}
-	</SelectField>
+	</Select>
 </ShowcaseSection>
 
 <style>

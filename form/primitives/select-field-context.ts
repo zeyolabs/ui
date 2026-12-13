@@ -1,12 +1,12 @@
 import type { Snippet } from 'svelte';
 
-/** Shared context key linking a declarative `<Option>` to its ancestor `<SelectField>`. */
+/** Shared context key linking a declarative `<Option>` to its ancestor `<Combobox>`. */
 export const SELECT_FIELD_CONTEXT = Symbol('web-svelte:select-field');
 
 export type SelectFieldEntry = {
 	content: Snippet;
 	label: string;
-	/** The option's typed value — read back as `unknown`, cast to `V` by `<SelectField>` (the
+	/** The option's typed value — read back as `unknown`, cast to `V` by `<Combobox>` (the
 	 *  only place that knows the concrete `V` for this instance). */
 	value: unknown;
 };

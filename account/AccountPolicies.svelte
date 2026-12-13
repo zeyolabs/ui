@@ -8,9 +8,11 @@
 	import Boundary from '../boundary/Boundary.svelte';
 	import Card from '../card/Card.svelte';
 	import Button from '../form/Button.svelte';
-	import CheckboxGroupField from '../form/fields/CheckboxGroupField.svelte';
-	import TextField from '../form/fields/TextField.svelte';
+	import Field from '../form/Field.svelte';
 	import Form from '../form/Form.svelte';
+	import { isLoading } from '../form/isLoading';
+	import CheckboxGroup from '../form/primitives/CheckboxGroup.svelte';
+	import Input from '../form/primitives/Input.svelte';
 	import SkeletonText from '../skeleton/SkeletonText.svelte';
 	import Span from '../text/Span.svelte';
 	import Title from '../text/Title.svelte';
@@ -88,26 +90,28 @@
 						schema={api.savePolicySchema}
 					>
 						<div class="row">
-							<TextField name="name" form={api.savePolicy} placeholder="Name, e.g. Support">
-								Name
-							</TextField>
+							<Field field={api.savePolicy.fields.name} label="Name">
+								{#snippet children(f)}
+									<Input {...f.as('text')} placeholder="Name, e.g. Support" />
+								{/snippet}
+							</Field>
 							{#if editing.isNew}
-								<TextField name="key" form={api.savePolicy} placeholder="key, e.g. support">
-									Key
-								</TextField>
+								<Field field={api.savePolicy.fields.key} label="Key">
+									{#snippet children(f)}
+										<Input {...f.as('text')} placeholder="key, e.g. support" />
+									{/snippet}
+								</Field>
 							{/if}
 						</div>
-						<CheckboxGroupField
-							name="permissions"
-							form={api.savePolicy}
-							getKey={(p) => p}
-							getLabel={(p) => p}
-							getValue={(p) => p}
-							items={data.permissions}
-							label="Permissions"
-						/>
+						<Field field={api.savePolicy.fields.permissions} group label="Permissions">
+							{#snippet children(f)}
+								<CheckboxGroup {...f.as('select multiple')} items={data.permissions} />
+							{/snippet}
+						</Field>
 						<div class="row">
-							<Button form={api.savePolicy} size="sm">Save policy</Button>
+							<Button loading={isLoading(api.savePolicy)} size="sm" type="submit">
+								Save policy
+							</Button>
 							<Button onclick={() => (editing = null)} size="sm" variant="ghost">Cancel</Button>
 						</div>
 					</Form>

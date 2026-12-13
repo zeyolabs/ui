@@ -19,16 +19,17 @@
 	import FAQList from '@zeyolabs/ui/faq/FAQList.svelte';
 	import FilterChipGroup from '@zeyolabs/ui/filter/FilterChipGroup.svelte';
 	import FilterPopover from '@zeyolabs/ui/filter/FilterPopover.svelte';
-	import { Button, Combobox } from '@zeyolabs/ui/form';
 	import {
-		CheckboxField,
-		EmailField,
-		FileField,
+		Button,
+		Checkbox,
+		Combobox,
+		Field,
+		FileInput,
+		Input,
 		Option,
-		SwitchField,
-		TextField,
-	} from '@zeyolabs/ui/form/fields';
-	import { SearchBar } from '@zeyolabs/ui/form/primitives';
+		SearchBar,
+		Switch,
+	} from '@zeyolabs/ui/form';
 	import GroupedGrid from '@zeyolabs/ui/grouped-grid/GroupedGrid.svelte';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
 	import Grid from '@zeyolabs/ui/layout/Grid.svelte';
@@ -353,31 +354,38 @@
 			<Button onclick={() => toast.success('Campaign sent.')} variant="secondary">Success</Button>
 			<Button onclick={() => toast.error('Could not save.')} variant="secondary">Error</Button>
 		</ComponentTile>
-		<ComponentTile name="TextField" href={forms('A complete form')}>
+		<ComponentTile name="Field" href={forms('A complete form')}>
 			<div class="w-full max-w-48 stack-xs">
-				<TextField name="name" form={demoContactForm} placeholder="Jane Doe">Name</TextField>
-				<EmailField name="email" form={demoContactForm} placeholder="jane@company.com">
-					Email
-				</EmailField>
+				<Field field={demoContactForm.fields.name} label="Name">
+					{#snippet children(f)}<Input {...f.as('text')} placeholder="Jane Doe" />{/snippet}
+				</Field>
+				<Field field={demoContactForm.fields.email} label="Email">
+					{#snippet children(f)}<Input
+							{...f.as('email')}
+							placeholder="jane@company.com"
+						/>{/snippet}
+				</Field>
 			</div>
 		</ComponentTile>
-		<ComponentTile name="SwitchField" href={forms('A complete form')}>
-			<SwitchField name="urgent" form={demoContactForm} optional variant="onoff">
-				Urgent
-			</SwitchField>
+		<ComponentTile name="Switch" href={forms('A complete form')}>
+			<Field field={demoContactForm.fields.urgent} inline label="Urgent" labelFirst optional>
+				{#snippet children(f)}<Switch {...f.as('checkbox')} variant="onoff" />{/snippet}
+			</Field>
 		</ComponentTile>
-		<ComponentTile name="CheckboxField" href={forms('A complete form')}>
-			<CheckboxField name="subscribe" form={demoContactForm} optional>Subscribe</CheckboxField>
+		<ComponentTile name="Checkbox" href={forms('A complete form')}>
+			<Field field={demoContactForm.fields.subscribe} inline label="Subscribe" optional>
+				{#snippet children(f)}<Checkbox {...f.as('checkbox')} />{/snippet}
+			</Field>
 		</ComponentTile>
 		<ComponentTile name="SearchBar" href={forms('Search')}>
 			<div class="w-full max-w-48">
 				<SearchBar defaultValue="" onChange={() => {}} placeholder="Search…" />
 			</div>
 		</ComponentTile>
-		<ComponentTile name="FileField" href={forms('FileField')}>
+		<ComponentTile name="FileInput" href={forms('FileInput')}>
 			<div class="w-full max-w-48 stack-xs">
-				<FileField onSelect={() => {}} variant="button">Attachment</FileField>
-				<FileField onSelect={() => {}} variant="dropzone">Attachment</FileField>
+				<FileInput onSelect={() => {}} variant="button">Attachment</FileInput>
+				<FileInput onSelect={() => {}} variant="dropzone">Attachment</FileInput>
 			</div>
 		</ComponentTile>
 		<ComponentTile name="Combobox" href={combobox('Single-select, searchable')}>
