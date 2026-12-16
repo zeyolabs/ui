@@ -16,7 +16,7 @@ jobs:
       - uses: pnpm/action-setup@v6.1.1
       - uses: actions/setup-node@v7.2.0
         with:
-          node-version: 26.13.1
+          node-version: 26.15.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm showcase:build
