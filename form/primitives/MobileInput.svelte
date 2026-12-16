@@ -130,7 +130,7 @@
 		{id}
 		class="min-w-0 flex-1"
 		aria-invalid={ariaInvalid}
-		autocomplete="tel-national"
+		autocomplete="tel"
 		{disabled}
 		inputmode="tel"
 		onblur={tidy}
