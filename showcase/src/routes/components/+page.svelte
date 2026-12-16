@@ -111,6 +111,8 @@
 	const feedback = categoryOf(resolve('components/feedback'));
 	const forms = categoryOf(resolve('components/forms'));
 	const combobox = categoryOf(resolve('components/combobox'));
+
+	const fields = demoContactForm.fields;
 </script>
 
 {#snippet galleryCampaignName(row: GalleryCampaign)}
@@ -356,25 +358,22 @@
 		</ComponentTile>
 		<ComponentTile name="Field" href={forms('A complete form')}>
 			<div class="w-full max-w-48 stack-xs">
-				<Field field={demoContactForm.fields.name} label="Name">
-					{#snippet children(f)}<Input {...f.as('text')} placeholder="Jane Doe" />{/snippet}
+				<Field field={fields.name} label="Name">
+					<Input {...fields.name.as('text')} placeholder="Jane Doe" />
 				</Field>
-				<Field field={demoContactForm.fields.email} label="Email">
-					{#snippet children(f)}<Input
-							{...f.as('email')}
-							placeholder="jane@company.com"
-						/>{/snippet}
+				<Field field={fields.email} label="Email">
+					<Input {...fields.email.as('email')} placeholder="jane@company.com" />
 				</Field>
 			</div>
 		</ComponentTile>
 		<ComponentTile name="Switch" href={forms('A complete form')}>
-			<Field field={demoContactForm.fields.urgent} inline label="Urgent" labelFirst optional>
-				{#snippet children(f)}<Switch {...f.as('checkbox')} variant="onoff" />{/snippet}
+			<Field field={fields.urgent} inline label="Urgent" labelFirst optional>
+				<Switch {...fields.urgent.as('checkbox')} variant="onoff" />
 			</Field>
 		</ComponentTile>
 		<ComponentTile name="Checkbox" href={forms('A complete form')}>
-			<Field field={demoContactForm.fields.subscribe} inline label="Subscribe" optional>
-				{#snippet children(f)}<Checkbox {...f.as('checkbox')} />{/snippet}
+			<Field field={fields.subscribe} inline label="Subscribe" optional>
+				<Checkbox {...fields.subscribe.as('checkbox')} />
 			</Field>
 		</ComponentTile>
 		<ComponentTile name="SearchBar" href={forms('Search')}>

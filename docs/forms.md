@@ -1,6 +1,6 @@
 # Forms
 
-Every form field is a `Field` with a primitive in its snippet. `Field` adds the label, the required
+Every form field is a `Field` with a primitive as its child. `Field` adds the label, the required
 star and the field's issues; the primitive takes the remote-form field's `.as(...)` spread.
 
 ```svelte
@@ -12,15 +12,13 @@ star and the field's issues; the primitive takes the remote-form field's `.as(..
 
 <Form form={saveContact} schema={ContactSchema}>
 	<Field field={f.name} label="Name">
-		{#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+		<Input {...f.name.as('text')} />
 	</Field>
 	<Field field={f.mobile} label="Mobile" optional>
-		{#snippet children(field)}<MobileInput {...field.as('text')} />{/snippet}
+		<MobileInput {...f.mobile.as('text')} />
 	</Field>
 	<Field field={f.topic} label="Topic">
-		{#snippet children(field)}
-			<Select {...field.as('select')} items={topics} placeholder="Topic" />
-		{/snippet}
+		<Select {...f.topic.as('select')} items={topics} placeholder="Topic" />
 	</Field>
 	<Button loading={isLoading(saveContact)} type="submit">Save</Button>
 </Form>

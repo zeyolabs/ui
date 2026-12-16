@@ -91,22 +91,25 @@
 					>
 						<div class="row">
 							<Field field={api.savePolicy.fields.name} label="Name">
-								{#snippet children(f)}
-									<Input {...f.as('text')} placeholder="Name, e.g. Support" />
-								{/snippet}
+								<Input
+									{...api.savePolicy.fields.name.as('text')}
+									placeholder="Name, e.g. Support"
+								/>
 							</Field>
 							{#if editing.isNew}
 								<Field field={api.savePolicy.fields.key} label="Key">
-									{#snippet children(f)}
-										<Input {...f.as('text')} placeholder="key, e.g. support" />
-									{/snippet}
+									<Input
+										{...api.savePolicy.fields.key.as('text')}
+										placeholder="key, e.g. support"
+									/>
 								</Field>
 							{/if}
 						</div>
 						<Field field={api.savePolicy.fields.permissions} group label="Permissions">
-							{#snippet children(f)}
-								<CheckboxGroup {...f.as('select multiple')} items={data.permissions} />
-							{/snippet}
+							<CheckboxGroup
+								{...api.savePolicy.fields.permissions.as('select multiple')}
+								items={data.permissions}
+							/>
 						</Field>
 						<div class="row">
 							<Button loading={isLoading(api.savePolicy)} size="sm" type="submit">
