@@ -201,24 +201,18 @@
 	code={`<!-- f = demoComboboxForm.fields -->
 <Form form={demoComboboxForm} schema={DemoComboboxSchema}>
   <Field field={f.topic} label="Topic">
-    {#snippet children(field)}
-      <Combobox {...field.as('select')} placeholder="Topic">
-        {#each topicOptions as opt}<Option label={opt.label} value={opt.value}>{opt.label}</Option>{/each}
-      </Combobox>
-    {/snippet}
+    <Combobox {...f.topic.as('select')} placeholder="Topic">
+      {#each topicOptions as opt}<Option label={opt.label} value={opt.value}>{opt.label}</Option>{/each}
+    </Combobox>
   </Field>
   <Field field={f.stack} group label="Stack">
-    {#snippet children(field)}
-      <Combobox {...field.as('select multiple')} multiple placeholder="Stack">
-        {#each frameworkOptions as opt}<Option label={opt.label} value={opt.value}>{opt.label}</Option>{/each}
-      </Combobox>
-    {/snippet}
+    <Combobox {...f.stack.as('select multiple')} multiple placeholder="Stack">
+      {#each frameworkOptions as opt}<Option label={opt.label} value={opt.value}>{opt.label}</Option>{/each}
+    </Combobox>
   </Field>
   <Field field={f.priority} label="Priority">
-    {#snippet children(field)}
-      <Select {...field.as('select')} getKey={(o) => o.value} getLabel={(o) => o.label}
-        items={priorityOptions} placeholder="Priority" />
-    {/snippet}
+    <Select {...f.priority.as('select')} getKey={(o) => o.value} getLabel={(o) => o.label}
+      items={priorityOptions} placeholder="Priority" />
   </Field>
   <Button loading={isLoading(demoComboboxForm)} type="submit">Save</Button>
 </Form>`}
@@ -227,33 +221,27 @@
 >
 	<Form class="demo-form" form={demoComboboxForm} schema={DemoComboboxSchema}>
 		<Field field={cf.topic} label="Topic">
-			{#snippet children(field)}
-				<Combobox {...field.as('select')} placeholder="Topic">
-					{#each topicOptions as opt (opt.value)}
-						<Option label={opt.label} value={opt.value}>{opt.label}</Option>
-					{/each}
-				</Combobox>
-			{/snippet}
+			<Combobox {...cf.topic.as('select')} placeholder="Topic">
+				{#each topicOptions as opt (opt.value)}
+					<Option label={opt.label} value={opt.value}>{opt.label}</Option>
+				{/each}
+			</Combobox>
 		</Field>
 		<Field field={cf.stack} group label="Stack" optional>
-			{#snippet children(field)}
-				<Combobox {...field.as('select multiple')} multiple placeholder="Stack">
-					{#each frameworkOptions as opt (opt.value)}
-						<Option label={opt.label} value={opt.value}>{opt.label}</Option>
-					{/each}
-				</Combobox>
-			{/snippet}
+			<Combobox {...cf.stack.as('select multiple')} multiple placeholder="Stack">
+				{#each frameworkOptions as opt (opt.value)}
+					<Option label={opt.label} value={opt.value}>{opt.label}</Option>
+				{/each}
+			</Combobox>
 		</Field>
 		<Field field={cf.priority} label="Priority">
-			{#snippet children(field)}
-				<Select
-					{...field.as('select')}
-					getKey={(opt) => opt.value}
-					getLabel={(opt) => opt.label}
-					items={priorityOptions}
-					placeholder="Priority"
-				/>
-			{/snippet}
+			<Select
+				{...cf.priority.as('select')}
+				getKey={(opt) => opt.value}
+				getLabel={(opt) => opt.label}
+				items={priorityOptions}
+				placeholder="Priority"
+			/>
 		</Field>
 		<Button class="mt-1" loading={isLoading(demoComboboxForm)} type="submit">Save</Button>
 	</Form>

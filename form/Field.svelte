@@ -10,7 +10,7 @@
 	 * onto any control, e.g. `<Input {...f.as('email')} />`.
 	 */
 	interface Props {
-		children: Snippet<[RemoteFormField<V>]>;
+		children: Snippet;
 		class?: string;
 		description?: string;
 		field: RemoteFormField<V>;
@@ -39,7 +39,7 @@
 
 <div class={className}>
 	<Label {description} {group} {inline} {label} {labelEnd} {labelFirst} {optional}>
-		{@render children(field)}
+		{@render children()}
 	</Label>
 	<Issues indented={inline && !labelFirst} issues={field.issues()} />
 </div>

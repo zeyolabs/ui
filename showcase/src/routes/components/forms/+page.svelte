@@ -82,75 +82,63 @@
 	code={`<!-- f = demoContactForm.fields -->
 <Form form={demoContactForm} schema={DemoContactSchema}>
   <Field field={f.name} label="Name">
-    {#snippet children(field)}<Input {...field.as('text')} />{/snippet}
+    <Input {...f.name.as('text')} />
   </Field>
   <Field field={f.mobile} label="Mobile" optional>
-    {#snippet children(field)}<MobileInput {...field.as('text')} />{/snippet}
+    <MobileInput {...f.mobile.as('text')} />
   </Field>
   <Field field={f.topic} label="Topic">
-    {#snippet children(field)}
-      <Select {...field.as('select')} getKey={(o) => o.value} getLabel={(o) => o.label}
-        items={topicOptions} placeholder="Topic" />
-    {/snippet}
+    <Select {...f.topic.as('select')} getKey={(o) => o.value} getLabel={(o) => o.label}
+      items={topicOptions} placeholder="Topic" />
   </Field>
   <Field field={f.urgent} inline label="Urgent" labelFirst optional>
-    {#snippet children(field)}<Switch {...field.as('checkbox')} variant="onoff" />{/snippet}
+    <Switch {...f.urgent.as('checkbox')} variant="onoff" />
   </Field>
   <Field field={f.interests} group label="Interested in">
-    {#snippet children(field)}
-      <CheckboxGroup {...field.as('select multiple')} items={DEMO_INTERESTS} />
-    {/snippet}
+    <CheckboxGroup {...f.interests.as('select multiple')} items={DEMO_INTERESTS} />
   </Field>
   <Button loading={isLoading(demoContactForm)} type="submit">Send</Button>
 </Form>`}
-	description="Every control is a primitive inside <Field>: the snippet gets the remote-form field, and the primitive takes its .as(...) spread. Field adds the label, required star and issues. The submit button is type='submit' with loading set to isLoading(form). Wired to src/lib/remote/demo.remote.ts; the success message is toasted automatically."
+	description="Every control is a primitive inside <Field>: the primitive takes the remote-form field's .as(...) spread. Field adds the label, required star and issues. The submit button is type='submit' with loading set to isLoading(form). Wired to src/lib/remote/demo.remote.ts; the success message is toasted automatically."
 	title="A complete form"
 >
 	<Form class="demo-form" form={demoContactForm} schema={DemoContactSchema}>
 		<Field field={f.name} label="Name">
-			{#snippet children(field)}<Input {...field.as('text')} placeholder="Jane Doe" />{/snippet}
+			<Input {...f.name.as('text')} placeholder="Jane Doe" />
 		</Field>
 		<Field field={f.email} label="Email">
-			{#snippet children(field)}
-				<Input {...field.as('email')} placeholder="jane@company.com" />
-			{/snippet}
+			<Input {...f.email.as('email')} placeholder="jane@company.com" />
 		</Field>
 		<Field field={f.mobile} label="Mobile" optional>
-			{#snippet children(field)}<MobileInput {...field.as('text')} />{/snippet}
+			<MobileInput {...f.mobile.as('text')} />
 		</Field>
 		<Field field={f.topic} label="Topic">
-			{#snippet children(field)}
-				<Select
-					{...field.as('select')}
-					getKey={(opt) => opt.value}
-					getLabel={(opt) => opt.label}
-					items={topicOptions}
-					placeholder="Topic"
-				/>
-			{/snippet}
+			<Select
+				{...f.topic.as('select')}
+				getKey={(opt) => opt.value}
+				getLabel={(opt) => opt.label}
+				items={topicOptions}
+				placeholder="Topic"
+			/>
 		</Field>
 		<Field field={f.seats} label="Seats" optional>
-			{#snippet children(field)}<Input {...field.as('number')} placeholder="e.g. 5" />{/snippet}
+			<Input {...f.seats.as('number')} placeholder="e.g. 5" />
 		</Field>
 		<Field field={f.message} label="Message" optional>
-			{#snippet children(field)}
-				<TextArea {...field.as('text')} placeholder="Anything else?" />
-			{/snippet}
+			<TextArea {...f.message.as('text')} placeholder="Anything else?" />
 		</Field>
 		<Field field={f.urgent} inline label="Urgent" labelFirst optional>
-			{#snippet children(field)}<Switch {...field.as('checkbox')} variant="onoff" />{/snippet}
+			<Switch {...f.urgent.as('checkbox')} variant="onoff" />
 		</Field>
 		<Field field={f.subscribe} inline label="Subscribe to updates" optional>
-			{#snippet children(field)}<Checkbox {...field.as('checkbox')} />{/snippet}
+			<Checkbox {...f.subscribe.as('checkbox')} />
 		</Field>
 		<Field field={f.interests} group label="Interested in" optional>
-			{#snippet children(field)}
-				<CheckboxGroup
-					{...field.as('select multiple')}
-					getLabel={(i) => i[0].toUpperCase() + i.slice(1)}
-					items={DEMO_INTERESTS}
-				/>
-			{/snippet}
+			<CheckboxGroup
+				{...f.interests.as('select multiple')}
+				getLabel={(i) => i[0].toUpperCase() + i.slice(1)}
+				items={DEMO_INTERESTS}
+			/>
 		</Field>
 		<Button class="mt-1" loading={isLoading(demoContactForm)} type="submit">Send</Button>
 	</Form>

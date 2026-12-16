@@ -116,21 +116,21 @@
 		{#if data.can.invite}
 			<Form class="account-invite" form={api.invite} schema={api.inviteSchema}>
 				<Field field={api.invite.fields.email} label="Invite by email">
-					{#snippet children(f)}
-						<Input {...f.as('email')} autocomplete="email" placeholder="name@example.com" />
-					{/snippet}
+					<Input
+						{...api.invite.fields.email.as('email')}
+						autocomplete="email"
+						placeholder="name@example.com"
+					/>
 				</Field>
 				<Field field={api.invite.fields.policy} label="Policy">
-					{#snippet children(f)}
-						<Select
-							{...f.as('select')}
-							getKey={(p: PolicyOption) => p.key}
-							getLabel={(p: PolicyOption) => p.name}
-							getValue={(p: PolicyOption) => p.key}
-							items={assignable}
-							placeholder="Choose a policy"
-						/>
-					{/snippet}
+					<Select
+						{...api.invite.fields.policy.as('select')}
+						getKey={(p: PolicyOption) => p.key}
+						getLabel={(p: PolicyOption) => p.name}
+						getValue={(p: PolicyOption) => p.key}
+						items={assignable}
+						placeholder="Choose a policy"
+					/>
 				</Field>
 				<Button loading={isLoading(api.invite)} type="submit">
 					<UserPlus size={14} /> Invite
