@@ -17,6 +17,7 @@
 	import { online } from 'svelte/reactivity/window';
 
 	import { setFormContext } from './form-context';
+	import { getFormDefaults } from './form-defaults';
 
 	/** How long a submit may be in flight before warning the user their connection is slow. */
 	const SLOW_SUBMIT_MS = 4000;
@@ -45,7 +46,8 @@
 		/**
 		 * Called when the server asks the user to re-verify (kit's `Reauth.isRequired`). Open a
 		 * confirm prompt and resolve `true` once it passes: the same form is then sent again.
-		 * Without it that rejection is an ordinary error.
+		 * Defaults to `setFormDefaults({ onReauth })` from a root layout. With neither, that
+		 * rejection is an ordinary error (and logs a hint in dev).
 		 */
 		onReauth?: () => Promise<boolean>;
 		/**
@@ -64,11 +66,13 @@
 		/** Queries the client asks the server to refresh in the same request (single-flight). */
 		updates?: RemoteQueryUpdate[];
 		/**
-		 * When issues first show: `'input'` (default) re-checks on every change; `'submit'` waits
-		 * for the first submit attempt, then re-checks as the user fixes things. Use `'submit'` for
-		 * inputs that submit themselves, so a server message isn't replaced mid-entry.
+		 * When issues show: `'submit'` (default) waits for the first submit attempt, then re-checks
+		 * on every change so issues clear as they are fixed; `'input'` re-checks from the first
+		 * change (e.g. "invalid email" after one letter); `'never'` checks only on submit and never
+		 * on change, so a server message stays while the user retypes (inputs that submit
+		 * themselves, such as a PIN).
 		 */
-		validateOn?: 'input' | 'submit';
+		validateOn?: 'input' | 'never' | 'submit';
 	}
 
 	let {
@@ -91,7 +95,7 @@
 		reset = true,
 		schema,
 		updates = [],
-		validateOn = 'input',
+		validateOn = 'submit',
 	}: Props = $props();
 	// svelte-ignore state_referenced_locally
 	if (defaults !== undefined) {
@@ -103,6 +107,8 @@
 	// With `validateOn="submit"`, issues first show on a submit attempt (kit's preflight), then each
 	// change re-checks so they clear as they're fixed. Reset by a successful submit or a form reset.
 	let attempted = false;
+
+	const formDefaults = getFormDefaults();
 
 	// Guards repeat submits (double-clicks, Enter twice on a slow connection), each of which would
 	// send its own request. kit's `remote.pending` can't be used: it is incremented before the
@@ -138,7 +144,7 @@
 
 	function changed() {
 		dirty = true;
-		if (validateOn === 'input' || attempted) remote.validate();
+		if (validateOn === 'input' || (validateOn === 'submit' && attempted)) remote.validate();
 	}
 
 	// Only submits that reach the server get here: one kit's preflight blocks never runs the
@@ -256,11 +262,19 @@
 			}
 		} catch (e) {
 			// Needs a recent re-verify: confirm it's you, then send the same form again.
-			if (onReauth && Reauth.isRequired(e)) {
-				clearTimeout(slowTimer);
-				if (slowToastId !== undefined) toast.dismiss(slowToastId);
-				resubmit = await onReauth();
-				return;
+			if (Reauth.isRequired(e)) {
+				const reauth = onReauth ?? formDefaults?.onReauth;
+				if (reauth) {
+					clearTimeout(slowTimer);
+					if (slowToastId !== undefined) toast.dismiss(slowToastId);
+					resubmit = await reauth();
+					return;
+				}
+				if (import.meta.env.DEV) {
+					console.error(
+						'Form received a reauth request but no onReauth handler is set. Call setFormDefaults({ onReauth }) in your root layout or pass onReauth.'
+					);
+				}
 			}
 			toast.error('An error occurred while submitting the form.');
 			onThrow?.(e);

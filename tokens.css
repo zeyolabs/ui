@@ -20,11 +20,19 @@
 	--acc: #1e1d26;
 	--tertiary: #faf7f0;
 
-	/* The one accent: buttons, links, focus. --primary-strong must keep AA contrast as a
-	   white-text fill and as text on --bg. */
+	/* The one accent: button fill, focus. --primary-foreground is the text on a --primary fill
+	   and must keep AA contrast against it. --primary-strong is the accent used as text or an
+	   outline on the page background (active sidebar icon, gallery outline) and must keep AA
+	   contrast against --bg. */
 	--primary: #2563eb;
+	--primary-foreground: #ffffff;
 	--primary-strong: #1d4ed8;
 	--primary-soft: #dbeafe;
+
+	/* Links have their own colour, so a brand colour that is too light for text (yellow) can
+	   still fill buttons. */
+	--link: #2563eb;
+	--link-hover: #1d4ed8;
 
 	/* Plain-language aliases used by app markup; they follow the tokens above. */
 	--fg: var(--tx);
@@ -63,6 +71,8 @@
 	--ov: rgba(0, 0, 0, 0.5);
 	--ch: rgba(255, 255, 255, 0.02);
 	--acc: #ffffff;
+	--link: #60a5fa;
+	--link-hover: #93c5fd;
 	--tertiary: #161311;
 	--badge-error: #f87171;
 	--badge-info: #60a5fa;

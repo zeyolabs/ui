@@ -1,6 +1,6 @@
 /* Default component stylesheet (form primitives, button, tabs, select, combobox, pin, sliders,
    date range, toast). It reads only the neutral tokens in tokens.css, so each app's brand flows
-   through. .btn.default fills with var(--primary-strong); .btn.lg is the 48px call-to-action size. */
+   through. .btn.default fills with var(--primary) and var(--primary-foreground) text; .btn.lg is the 48px call-to-action size. */
 
 /* ─── Form primitives ──────────────────────────────────────────────────────── */
 /* Typography tokens (@theme/heading font-family) live in ./typography.css — every app
@@ -389,13 +389,13 @@
 }
 
 .btn.default {
-	background: var(--primary-strong);
-	color: #fff;
+	background: var(--primary);
+	color: var(--primary-foreground);
 	border-color: transparent;
 }
 
 .btn.default:hover:not(:disabled) {
-	background: color-mix(in srgb, var(--primary-strong) 82%, #000);
+	background: color-mix(in srgb, var(--primary) 82%, #000);
 }
 
 .btn.secondary {

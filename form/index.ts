@@ -1,6 +1,7 @@
 export { default as Button } from './Button.svelte';
 export { default as Field } from './Field.svelte';
 export { getFormContext } from './form-context';
+export { type FormDefaults, getFormDefaults, setFormDefaults } from './form-defaults';
 export { default as Form } from './Form.svelte';
 export { isLoading } from './isLoading';
 export { default as Issues } from './Issues.svelte';
