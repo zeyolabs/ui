@@ -44,6 +44,28 @@ star and the field's issues; the primitive takes the remote-form field's `.as(..
 `group` renders a `<fieldset>` instead of a `<label>`, for controls holding several inputs or
 buttons (labels can't nest, and a click on a label would press the first button inside).
 
+## Native select
+
+`NativeSelect` (`@zeyolabs/ui/form/native-select`) is a styled native `<select>`, so mobile gets the
+OS picker. Options are written like `<option>`: `Opt`, `OptGroup` and `Placeholder`. Use `Select` or
+`Combobox` when you need search or rich rows.
+
+```svelte
+<script lang="ts">
+	import * as NativeSelect from '@zeyolabs/ui/form/native-select';
+</script>
+
+<NativeSelect.Root {...f.topic.as('select')}>
+	<NativeSelect.Placeholder>Topic</NativeSelect.Placeholder>
+	{#each topics as topic (topic.id)}
+		<NativeSelect.Opt value={topic.id}>{topic.name}</NativeSelect.Opt>
+	{/each}
+</NativeSelect.Root>
+```
+
+A named select (a form field) compares and returns values as strings; use `bind:value` without a
+`name` for typed local state.
+
 ## Validation and re-auth
 
 `Form` validates on submit by default: nothing shows until the first submit attempt, then fields
@@ -76,27 +98,3 @@ for filters, search boxes and controls that save on change through a `command()`
 `Button` defaults to `type="button"`. A submit button is `type="submit"` inside the `<form>`, with
 `loading={isLoading(form)}` for the spinner. A button outside the form submits it with the HTML
 `form` attribute (`form="form-id"`).
-
-## Validation timing
-
-`validateOn` on `Form`: `'submit'` (default) shows nothing until the first submit attempt, then
-re-checks on every change so issues clear as they are fixed. `'input'` validates from the first
-change. `'never'` checks only on submit and never on change, so a server message (a wrong PIN)
-stays while the user retypes; use it for inputs that submit themselves.
-
-## Reauth
-
-When the server asks the user to re-verify (kit's `Reauth.isRequired`), `Form` calls an `onReauth`
-handler and sends the form again if it resolves `true`. Set it once per app in the root layout
-instead of on every form:
-
-```svelte
-<script lang="ts">
-	import { setFormDefaults } from '@zeyolabs/ui/form';
-
-	setFormDefaults({ onReauth: () => reauthPrompt.ask() });
-</script>
-```
-
-A form's own `onReauth` prop overrides it. Without either, the rejection is an ordinary error and
-dev builds log a hint. Apps that never use `Reauth` need nothing.
