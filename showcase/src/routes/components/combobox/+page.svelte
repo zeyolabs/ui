@@ -10,7 +10,6 @@
 		isLoading,
 		Option,
 		Select,
-		SelectPlaceholder,
 	} from '@zeyolabs/ui/form';
 	import PageHero from '@zeyolabs/ui/page-hero/PageHero.svelte';
 	import SkeletonButton from '@zeyolabs/ui/skeleton/SkeletonButton.svelte';
@@ -212,10 +211,10 @@
     </Combobox>
   </Field>
   <Field field={f.priority} label="Priority">
-    <Select {...f.priority.as('select')}>
-      <SelectPlaceholder>Priority</SelectPlaceholder>
-      {#each priorityOptions as opt}<Option value={opt.value}>{opt.label}</Option>{/each}
-    </Select>
+    <Select.Root {...f.priority.as('select')}>
+      <Select.Placeholder>Priority</Select.Placeholder>
+      {#each priorityOptions as opt}<Select.Opt value={opt.value}>{opt.label}</Select.Opt>{/each}
+    </Select.Root>
   </Field>
   <Button loading={isLoading(demoComboboxForm)} type="submit">Save</Button>
 </Form>`}
@@ -238,33 +237,33 @@
 			</Combobox>
 		</Field>
 		<Field field={cf.priority} label="Priority">
-			<Select {...cf.priority.as('select')}>
-				<SelectPlaceholder>Priority</SelectPlaceholder>
+			<Select.Root {...cf.priority.as('select')}>
+				<Select.Placeholder>Priority</Select.Placeholder>
 				{#each priorityOptions as opt (opt.value)}
-					<Option value={opt.value}>{opt.label}</Option>
+					<Select.Opt value={opt.value}>{opt.label}</Select.Opt>
 				{/each}
-			</Select>
+			</Select.Root>
 		</Field>
 		<Button class="mt-1" loading={isLoading(demoComboboxForm)} type="submit">Save</Button>
 	</Form>
 </ShowcaseSection>
 
 <ShowcaseSection
-	code={`<Select bind:value={plainTopic}>
-  <SelectPlaceholder selected>Pick a priority</SelectPlaceholder>
+	code={`<Select.Root bind:value={plainTopic}>
+  <Select.Placeholder selected>Pick a priority</Select.Placeholder>
   {#each priorityOptions as opt (opt.value)}
-    <Option value={opt.value}>{opt.value === 'high' ? '🔥 ' : ''}{opt.label}</Option>
+    <Select.Opt value={opt.value}>{opt.value === 'high' ? '🔥 ' : ''}{opt.label}</Select.Opt>
   {/each}
-</Select>`}
+</Select.Root>`}
 	description="The non-searchable option: standalone here with bind:value, and form-bound with the .as('select') spread (see above). Options are plain <Option> children, the same ones Combobox takes. Where the browser supports customizable select the 🔥 shows in the list and the closed select; elsewhere only the text."
 	title="Select — rich options"
 >
-	<Select bind:value={plainTopic}>
-		<SelectPlaceholder selected>Pick a priority</SelectPlaceholder>
+	<Select.Root bind:value={plainTopic}>
+		<Select.Placeholder selected>Pick a priority</Select.Placeholder>
 		{#each priorityOptions as opt (opt.value)}
-			<Option value={opt.value}>{opt.value === 'high' ? '🔥 ' : ''}{opt.label}</Option>
+			<Select.Opt value={opt.value}>{opt.value === 'high' ? '🔥 ' : ''}{opt.label}</Select.Opt>
 		{/each}
-	</Select>
+	</Select.Root>
 </ShowcaseSection>
 
 <style>

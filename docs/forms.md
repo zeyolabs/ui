@@ -5,17 +5,7 @@ star and the field's issues; the primitive takes the remote-form field's `.as(..
 
 ```svelte
 <script>
-	import {
-		Button,
-		Field,
-		Form,
-		Input,
-		isLoading,
-		MobileInput,
-		Option,
-		Select,
-		SelectPlaceholder,
-	} from '@zeyolabs/ui/form';
+	import { Button, Field, Form, Input, isLoading, MobileInput, Select } from '@zeyolabs/ui/form';
 
 	const f = saveContact.fields;
 </script>
@@ -28,12 +18,12 @@ star and the field's issues; the primitive takes the remote-form field's `.as(..
 		<MobileInput {...f.mobile.as('text')} />
 	</Field>
 	<Field field={f.topic} label="Topic">
-		<Select {...f.topic.as('select')}>
-			<SelectPlaceholder>Topic</SelectPlaceholder>
+		<Select.Root {...f.topic.as('select')}>
+			<Select.Placeholder>Topic</Select.Placeholder>
 			{#each topics as topic (topic.id)}
-				<Option value={topic.id}>{topic.name}</Option>
+				<Select.Opt value={topic.id}>{topic.name}</Select.Opt>
 			{/each}
-		</Select>
+		</Select.Root>
 	</Field>
 	<Button loading={isLoading(saveContact)} type="submit">Save</Button>
 </Form>
@@ -61,14 +51,14 @@ buttons (labels can't nest, and a click on a label would press the first button 
 
 ## Select
 
-`Select` is a native `<select>`, so mobile gets the OS picker and browser autofill works. Write the
-options as children, like `<option>`: `<Option value={id}>Label</Option>`, with `<SelectPlaceholder>` first for the empty choice (add
+`Select` (`Select.Root`) is a native `<select>`, so mobile gets the OS picker and browser autofill works. Write the
+options as children, like `<option>`: `<Select.Opt value={id}>Label</Select.Opt>`, with `<Select.Placeholder>` first for the empty choice (add
 `selected` when nothing is bound, e.g. a standalone `bind:value`). A form field submits the
 selected value as a string; `bind:value` without a `name` gives the typed value (a number stays a
 number). Where the browser supports customizable select (Chromium 135+, Safari 27) the list is
-styled and an `Option` can hold rich content (an icon); elsewhere only its text shows.
+styled and a `Select.Opt` can hold rich content (an icon); elsewhere only its text shows.
 
-`Combobox` takes the same `<Option>`s and adds search and multiple choice, so changing one to the
+`Combobox` takes the same options (`Option`, also `Select.Opt`) and adds search and multiple choice, so changing one to the
 other is only the tag.
 
 ## Validation and re-auth

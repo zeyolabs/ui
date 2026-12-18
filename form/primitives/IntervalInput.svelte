@@ -1,11 +1,9 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 
+	import * as Select from '../select/index';
 	import { emitInput, onFormReset } from './emit';
 	import Input from './Input.svelte';
-	import Option from './Option.svelte';
-	import Select from './Select.svelte';
-	import SelectPlaceholder from './SelectPlaceholder.svelte';
 
 	export type IntervalUnit = 'days' | 'hours' | 'minutes';
 
@@ -96,12 +94,12 @@
 		/>
 	</div>
 	<div class="min-w-0 flex-1">
-		<Select {disabled} bind:value={unit}>
-			<SelectPlaceholder>Unit…</SelectPlaceholder>
+		<Select.Root {disabled} bind:value={unit}>
+			<Select.Placeholder>Unit…</Select.Placeholder>
 			{#each units as u (u)}
-				<Option value={u}>{UNIT_LABELS[u]}</Option>
+				<Select.Opt value={u}>{UNIT_LABELS[u]}</Select.Opt>
 			{/each}
-		</Select>
+		</Select.Root>
 	</div>
 </div>
 {#if name}

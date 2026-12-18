@@ -15,8 +15,6 @@ export { default as Option } from './Option.svelte';
 export { default as Radio } from './Radio.svelte';
 export { default as RichTextInput } from './RichTextInput.svelte';
 export { default as SearchBar } from './SearchBar.svelte';
-export { default as Select } from './Select.svelte';
-export { default as SelectPlaceholder } from './SelectPlaceholder.svelte';
 export { default as Slider } from './Slider.svelte';
 export { default as Switch } from './Switch.svelte';
 export { default as TextArea } from './TextArea.svelte';

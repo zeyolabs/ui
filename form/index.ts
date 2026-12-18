@@ -7,4 +7,5 @@ export { isLoading } from './isLoading';
 export { default as Issues } from './Issues.svelte';
 export { default as Label } from './Label.svelte';
 export * from './primitives/index';
+export * as Select from './select/index';
 export { default as UnsavedBar } from './UnsavedBar.svelte';

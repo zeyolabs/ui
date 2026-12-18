@@ -3,7 +3,10 @@
 
 	import { getContext } from 'svelte';
 
-	import { NATIVE_SELECT_CONTEXT, type NativeSelectContext } from './select-field-context.js';
+	import {
+		NATIVE_SELECT_CONTEXT,
+		type NativeSelectContext,
+	} from '../primitives/select-field-context.js';
 
 	interface Props {
 		children: Snippet;

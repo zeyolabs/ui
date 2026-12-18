@@ -15,7 +15,6 @@
 		Radio,
 		SearchBar,
 		Select,
-		SelectPlaceholder,
 		Switch,
 		TextArea,
 	} from '@zeyolabs/ui/form';
@@ -89,10 +88,10 @@
     <MobileInput {...f.mobile.as('text')} />
   </Field>
   <Field field={f.topic} label="Topic">
-    <Select {...f.topic.as('select')}>
-      <SelectPlaceholder>Topic</SelectPlaceholder>
-      {#each topicOptions as opt}<Option value={opt.value}>{opt.label}</Option>{/each}
-    </Select>
+    <Select.Root {...f.topic.as('select')}>
+      <Select.Placeholder>Topic</Select.Placeholder>
+      {#each topicOptions as opt}<Select.Opt value={opt.value}>{opt.label}</Select.Opt>{/each}
+    </Select.Root>
   </Field>
   <Field field={f.urgent} inline label="Urgent" labelFirst optional>
     <Switch {...f.urgent.as('checkbox')} variant="onoff" />
@@ -116,12 +115,12 @@
 			<MobileInput {...f.mobile.as('text')} />
 		</Field>
 		<Field field={f.topic} label="Topic">
-			<Select {...f.topic.as('select')}>
-				<SelectPlaceholder>Topic</SelectPlaceholder>
+			<Select.Root {...f.topic.as('select')}>
+				<Select.Placeholder>Topic</Select.Placeholder>
 				{#each topicOptions as opt (opt.value)}
-					<Option value={opt.value}>{opt.label}</Option>
+					<Select.Opt value={opt.value}>{opt.label}</Select.Opt>
 				{/each}
-			</Select>
+			</Select.Root>
 		</Field>
 		<Field field={f.seats} label="Seats" optional>
 			<Input {...f.seats.as('number')} placeholder="e.g. 5" />

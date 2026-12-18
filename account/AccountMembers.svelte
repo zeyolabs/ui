@@ -13,9 +13,7 @@
 	import Form from '../form/Form.svelte';
 	import { isLoading } from '../form/isLoading';
 	import Input from '../form/primitives/Input.svelte';
-	import Option from '../form/primitives/Option.svelte';
-	import Select from '../form/primitives/Select.svelte';
-	import SelectPlaceholder from '../form/primitives/SelectPlaceholder.svelte';
+	import * as Select from '../form/select/index';
 	import SkeletonText from '../skeleton/SkeletonText.svelte';
 	import Span from '../text/Span.svelte';
 	import Title from '../text/Title.svelte';
@@ -58,7 +56,7 @@
 						<Span color="tertiary" size="sm">{member.email}</Span>
 					</div>
 					{#if data.can.manage && member.userId !== data.me.userId && (member.policy !== 'owner' || data.me.policy === 'owner')}
-						<Select
+						<Select.Root
 							class="policy"
 							onchange={(policy) =>
 								policy &&
@@ -68,9 +66,9 @@
 							value={member.policy}
 						>
 							{#each assignable as p (p.key)}
-								<Option value={p.key}>{p.name}</Option>
+								<Select.Opt value={p.key}>{p.name}</Select.Opt>
 							{/each}
-						</Select>
+						</Select.Root>
 						<Button
 							aria-label="Remove {member.email}"
 							icon
@@ -125,12 +123,12 @@
 					/>
 				</Field>
 				<Field field={api.invite.fields.policy} label="Policy">
-					<Select {...api.invite.fields.policy.as('select')}>
-						<SelectPlaceholder>Choose a policy</SelectPlaceholder>
+					<Select.Root {...api.invite.fields.policy.as('select')}>
+						<Select.Placeholder>Choose a policy</Select.Placeholder>
 						{#each assignable as p (p.key)}
-							<Option value={p.key}>{p.name}</Option>
+							<Select.Opt value={p.key}>{p.name}</Select.Opt>
 						{/each}
-					</Select>
+					</Select.Root>
 				</Field>
 				<Button loading={isLoading(api.invite)} type="submit">
 					<UserPlus size={14} /> Invite

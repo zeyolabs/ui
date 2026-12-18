@@ -4,7 +4,7 @@
 
 	import { setContext } from 'svelte';
 
-	import { NATIVE_SELECT_CONTEXT } from './select-field-context.js';
+	import { NATIVE_SELECT_CONTEXT } from '../primitives/select-field-context.js';
 
 	/**
 	 * A dropdown rendered as a native `<select>`: the OS picker on mobile, browser autofill, and a

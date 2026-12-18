@@ -98,6 +98,7 @@
 		"./filter/*": "./filter/*",
 		"./form": "./form/index.ts",
 		"./form/primitives": "./form/primitives/index.ts",
+		"./form/select": "./form/select/index.ts",
 		"./form/*": "./form/*",
 		"./menu/*": "./menu/*",
 		"./popover/*": "./popover/*",
