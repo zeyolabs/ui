@@ -18,7 +18,6 @@
 		Switch,
 		TextArea,
 	} from '@zeyolabs/ui/form';
-	import * as NativeSelect from '@zeyolabs/ui/form/native-select';
 	import Cluster from '@zeyolabs/ui/layout/Cluster.svelte';
 	import Stack from '@zeyolabs/ui/layout/Stack.svelte';
 	import PageHero from '@zeyolabs/ui/page-hero/PageHero.svelte';
@@ -57,7 +56,6 @@
 	);
 
 	let emailValue = $state('');
-	let nativePlan = $state<string | undefined>();
 </script>
 
 <svelte:head>
@@ -258,24 +256,6 @@ const filtered = $derived(
 	<div class="input-demo">
 		<Input placeholder="Plain text" />
 		<Input icon={Mail} placeholder="jane@company.com" type="email" bind:value={emailValue} />
-	</div>
-</ShowcaseSection>
-
-<ShowcaseSection
-	code={`<NativeSelect.Root bind:value={plan}>
-  <NativeSelect.Placeholder selected>Pick a plan</NativeSelect.Placeholder>
-  <NativeSelect.Opt value="free">Free</NativeSelect.Opt>
-  <NativeSelect.Opt value="pro">Pro</NativeSelect.Opt>
-</NativeSelect.Root>`}
-	description="A styled native select: the OS picker on mobile. Options are written like option / optgroup. Use Select or Combobox for search or rich rows."
-	title="NativeSelect"
->
-	<div class="input-demo">
-		<NativeSelect.Root bind:value={nativePlan}>
-			<NativeSelect.Placeholder selected>Pick a plan</NativeSelect.Placeholder>
-			<NativeSelect.Opt value="free">Free</NativeSelect.Opt>
-			<NativeSelect.Opt value="pro">Pro</NativeSelect.Opt>
-		</NativeSelect.Root>
 	</div>
 </ShowcaseSection>
 

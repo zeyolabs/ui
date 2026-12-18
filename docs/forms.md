@@ -44,27 +44,12 @@ star and the field's issues; the primitive takes the remote-form field's `.as(..
 `group` renders a `<fieldset>` instead of a `<label>`, for controls holding several inputs or
 buttons (labels can't nest, and a click on a label would press the first button inside).
 
-## Native select
+## Select
 
-`NativeSelect` (`@zeyolabs/ui/form/native-select`) is a styled native `<select>`, so mobile gets the
-OS picker. Options are written like `<option>`: `Opt`, `OptGroup` and `Placeholder`. Use `Select` or
-`Combobox` when you need search or rich rows.
-
-```svelte
-<script lang="ts">
-	import * as NativeSelect from '@zeyolabs/ui/form/native-select';
-</script>
-
-<NativeSelect.Root {...f.topic.as('select')}>
-	<NativeSelect.Placeholder>Topic</NativeSelect.Placeholder>
-	{#each topics as topic (topic.id)}
-		<NativeSelect.Opt value={topic.id}>{topic.name}</NativeSelect.Opt>
-	{/each}
-</NativeSelect.Root>
-```
-
-A named select (a form field) compares and returns values as strings; use `bind:value` without a
-`name` for typed local state.
+`Select` is a native `<select>` built from `items` (`getKey`, `getLabel`, `getValue` for objects), so
+mobile gets the OS picker and a form field submits the selected key. Where the browser supports
+customizable select (Chromium 135+, Safari 27) the list is styled and `renderOption` shows rich
+content in each option; elsewhere only the text shows. Use `Combobox` for search or multiple.
 
 ## Validation and re-auth
 

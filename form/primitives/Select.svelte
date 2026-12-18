@@ -1,16 +1,15 @@
 <script generics="T, V extends number | string" lang="ts">
 	import type { Component, Snippet } from 'svelte';
 
-	import Check from '@lucide/svelte/icons/check';
-	import ChevronDown from '@lucide/svelte/icons/chevron-down';
-	import { Select } from 'bits-ui';
 	import { untrack } from 'svelte';
 
-	import { emitInput, onFormReset } from './emit';
+	import { onFormReset } from './emit';
 
 	/**
-	 * A dropdown. In a remote form spread the field: `<Select {...f.as('select')} items={…} />`
-	 * (the selected key is submitted); on its own use `bind:value` or `onchange` (a typed value).
+	 * A dropdown, rendered as a native `<select>` (the OS picker on mobile; a styled list with rich
+	 * options in browsers with customizable select). In a remote form spread the field:
+	 * `<Select {...f.as('select')} items={…} />` (the selected key is submitted); on its own use
+	 * `bind:value` or `onchange` (a typed value). For search use `Combobox`.
 	 */
 	interface Props {
 		'aria-invalid'?: 'false' | 'true' | boolean;
@@ -18,22 +17,21 @@
 		disabled?: boolean;
 		/** Unique key per item, and what a remote form submits. Defaults to `String(item)`. */
 		getKey?: (item: T) => number | string;
-		/** Display text, defaults to `String(item)`. Only the typeahead fallback with `renderOption`. */
+		/** Display text, defaults to `String(item)`. Also the fallback where rich options aren't shown. */
 		getLabel?: (item: T) => string;
 		/** The typed value for `bind:value` and `onchange`. Defaults to the item itself. */
 		getValue?: (item: T) => V;
 		icon?: Component;
 		id?: string;
 		items: readonly T[];
-		/** Set by `f.as('select')`: submits the selected key through a hidden input. */
+		/** Set by `f.as('select')`: the selected key is submitted under this name. */
 		name?: string;
+		/** Lets the user pick the placeholder again to clear the value. */
 		nullable?: boolean;
 		onchange?: (value: undefined | V) => void;
 		placeholder: string;
-		/** Rich per-item content, used for the menu row and the closed trigger. */
+		/** Rich per-item content for the option and the closed select. Shown where the browser supports a customizable select (`appearance: base-select`); elsewhere only the text. */
 		renderOption?: Snippet<[T]>;
-		/** Keep the panel open after a pick (an internal multi-select; `value` stays single). */
-		stayOpen?: boolean;
 		/** A typed value, or the submitted key when spread from `f.as('select')`. */
 		value?: number | string;
 	}
@@ -53,7 +51,6 @@
 		onchange,
 		placeholder,
 		renderOption,
-		stayOpen = false,
 		value = $bindable(),
 	}: Props = $props();
 
@@ -68,114 +65,47 @@
 	);
 	const selectedKey = $derived(selectedItem === undefined ? '' : key(selectedItem));
 
-	let hidden = $state<HTMLInputElement>();
 	const initial = untrack(() => value);
 
-	function handleChange(next: string) {
-		const item = items.find((i) => key(i) === next);
+	function handleChange(event: Event & { currentTarget: HTMLSelectElement }) {
+		const item = items.find((i) => key(i) === event.currentTarget.value);
 		const typed = item === undefined ? undefined : getValue(item);
 		value = name ? (item === undefined ? '' : key(item)) : typed;
 		onchange?.(typed);
-		if (name) emitInput(() => hidden);
 	}
 
-	let transientKeys = $state<string[]>([]);
-	function handleMultiChange(keys: string[]) {
-		transientKeys = [];
-		const next = keys[0];
-		if (next !== undefined) handleChange(next);
-	}
-
-	const triggerClass = $derived(
-		[
-			'form-input',
-			'form-select',
-			Icon && 'form-input--with-icon',
-			!selectedKey && 'form-select--placeholder',
-			className,
-		]
+	const classes = $derived(
+		['form-input', 'form-native-select', Icon && 'form-input--with-icon', className]
 			.filter(Boolean)
 			.join(' ')
 	);
 </script>
 
-{#snippet triggerContent()}
-	{#if Icon}
-		<div class="form-input-icon"><Icon /></div>
-	{/if}
-	<span class="form-select-value">
-		{#if selectedItem}
-			<!-- Keyed so a `renderOption` that picks a component per item remounts after a pick. -->
-			{#key selectedKey}
-				{#if renderOption}
-					{@render renderOption(selectedItem)}
-				{:else}
-					{getLabel(selectedItem)}
-				{/if}
-			{/key}
-		{:else}
-			{placeholder}
-		{/if}
-	</span>
-	<ChevronDown class="form-select-chevron" size={14} />
-{/snippet}
-
-{#snippet menu()}
-	<Select.Portal>
-		<Select.Content class="form-select-menu" sideOffset={4}>
-			<Select.Viewport>
-				{#each items as item (key(item))}
-					<Select.Item class="form-select-item" label={getLabel(item)} value={key(item)}>
-						{#snippet children({ selected }: { selected: boolean })}
-							<span class="form-select-item-label">
-								{#if renderOption}
-									{@render renderOption(item)}
-								{:else}
-									{getLabel(item)}
-								{/if}
-							</span>
-							{#if selected}<Check class="form-select-item-check" size={14} />{/if}
-						{/snippet}
-					</Select.Item>
-				{/each}
-			</Select.Viewport>
-		</Select.Content>
-	</Select.Portal>
-{/snippet}
-
-{#if stayOpen}
-	<Select.Root
-		allowDeselect={nullable}
-		{disabled}
-		onValueChange={handleMultiChange}
-		type="multiple"
-		value={transientKeys}
-	>
-		<Select.Trigger {id} class={triggerClass} aria-invalid={ariaInvalid}>
-			{@render triggerContent()}
-		</Select.Trigger>
-		{@render menu()}
-	</Select.Root>
-{:else}
-	<Select.Root
-		allowDeselect={nullable}
-		{disabled}
-		onValueChange={handleChange}
-		type="single"
-		value={selectedKey}
-	>
-		<Select.Trigger {id} class={triggerClass} aria-invalid={ariaInvalid}>
-			{@render triggerContent()}
-		</Select.Trigger>
-		{@render menu()}
-	</Select.Root>
-{/if}
-{#if name}
-	<input
-		bind:this={hidden}
+{#snippet control()}
+	<select
+		{id}
 		{name}
+		class={classes}
 		{@attach onFormReset(() => (value = initial))}
-		type="hidden"
+		aria-invalid={ariaInvalid}
+		{disabled}
+		onchange={handleChange}
 		value={selectedKey}
-	/>
+	>
+		<option disabled={!nullable} hidden={!nullable} value="">{placeholder}</option>
+		{#each items as item (key(item))}
+			<option value={key(item)}>
+				{#if renderOption}{@render renderOption(item)}{:else}{getLabel(item)}{/if}
+			</option>
+		{/each}
+	</select>
+{/snippet}
+
+{#if Icon}
+	<div class="form-input-wrapper">
+		<div class="form-input-icon"><Icon /></div>
+		{@render control()}
+	</div>
+{:else}
+	{@render control()}
 {/if}
