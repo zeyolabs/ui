@@ -13,7 +13,7 @@
 	import Form from '../form/Form.svelte';
 	import { isLoading } from '../form/isLoading';
 	import Input from '../form/primitives/Input.svelte';
-	import Select from '../form/primitives/Select.svelte';
+	import * as Select from '../form/select/index';
 	import SkeletonText from '../skeleton/SkeletonText.svelte';
 	import Span from '../text/Span.svelte';
 	import Title from '../text/Title.svelte';
@@ -56,19 +56,19 @@
 						<Span color="tertiary" size="sm">{member.email}</Span>
 					</div>
 					{#if data.can.manage && member.userId !== data.me.userId && (member.policy !== 'owner' || data.me.policy === 'owner')}
-						<Select
+						<Select.Root
 							class="policy"
-							getKey={(p: PolicyOption) => p.key}
-							getLabel={(p: PolicyOption) => p.name}
-							getValue={(p: PolicyOption) => p.key}
-							items={assignable}
 							onchange={(policy) =>
 								policy &&
 								policy !== member.policy &&
 								run(() => api.setPolicy({ policy, userId: member.userId }), 'Policy changed')}
 							placeholder="Policy"
 							value={member.policy}
-						/>
+						>
+							{#each assignable as p (p.key)}
+								<Select.Opt value={p.key}>{p.name}</Select.Opt>
+							{/each}
+						</Select.Root>
 						<Button
 							aria-label="Remove {member.email}"
 							icon
@@ -123,14 +123,12 @@
 					/>
 				</Field>
 				<Field field={api.invite.fields.policy} label="Policy">
-					<Select
-						{...api.invite.fields.policy.as('select')}
-						getKey={(p: PolicyOption) => p.key}
-						getLabel={(p: PolicyOption) => p.name}
-						getValue={(p: PolicyOption) => p.key}
-						items={assignable}
-						placeholder="Choose a policy"
-					/>
+					<Select.Root {...api.invite.fields.policy.as('select')}>
+						<Select.Placeholder>Choose a policy</Select.Placeholder>
+						{#each assignable as p (p.key)}
+							<Select.Opt value={p.key}>{p.name}</Select.Opt>
+						{/each}
+					</Select.Root>
 				</Field>
 				<Button loading={isLoading(api.invite)} type="submit">
 					<UserPlus size={14} /> Invite

@@ -211,8 +211,10 @@
     </Combobox>
   </Field>
   <Field field={f.priority} label="Priority">
-    <Select {...f.priority.as('select')} getKey={(o) => o.value} getLabel={(o) => o.label}
-      items={priorityOptions} placeholder="Priority" />
+    <Select.Root {...f.priority.as('select')}>
+      <Select.Placeholder>Priority</Select.Placeholder>
+      {#each priorityOptions as opt}<Select.Opt value={opt.value}>{opt.label}</Select.Opt>{/each}
+    </Select.Root>
   </Field>
   <Button loading={isLoading(demoComboboxForm)} type="submit">Save</Button>
 </Form>`}
@@ -235,46 +237,33 @@
 			</Combobox>
 		</Field>
 		<Field field={cf.priority} label="Priority">
-			<Select
-				{...cf.priority.as('select')}
-				getKey={(opt) => opt.value}
-				getLabel={(opt) => opt.label}
-				items={priorityOptions}
-				placeholder="Priority"
-			/>
+			<Select.Root {...cf.priority.as('select')}>
+				<Select.Placeholder>Priority</Select.Placeholder>
+				{#each priorityOptions as opt (opt.value)}
+					<Select.Opt value={opt.value}>{opt.label}</Select.Opt>
+				{/each}
+			</Select.Root>
 		</Field>
 		<Button class="mt-1" loading={isLoading(demoComboboxForm)} type="submit">Save</Button>
 	</Form>
 </ShowcaseSection>
 
 <ShowcaseSection
-	code={`<Select
-  getKey={(opt) => opt.value}
-  getLabel={(opt) => opt.label}
-  getValue={(opt) => opt.value}
-  items={priorityOptions}
-  placeholder="Pick a priority"
-  bind:value={plainTopic}
+	code={`<Select.Root bind:value={plainTopic}>
+  <Select.Placeholder selected>Pick a priority</Select.Placeholder>
+  {#each priorityOptions as opt (opt.value)}
+    <Select.Opt value={opt.value}>{opt.value === 'high' ? '🔥 ' : ''}{opt.label}</Select.Opt>
+  {/each}
+</Select.Root>`}
+	description="The non-searchable option: standalone here with bind:value, and form-bound with the .as('select') spread (see above). Options are plain <Option> children, the same ones Combobox takes. Where the browser supports customizable select the 🔥 shows in the list and the closed select; elsewhere only the text."
+	title="Select — rich options"
 >
-  {#snippet renderOption(opt)}
-    {opt.value === 'high' ? '🔥 ' : ''}{opt.label}
-  {/snippet}
-</Select>`}
-	description="The non-searchable option — standalone here with bind:value, and form-bound with the .as('select') spread (see above). renderOption is a plain snippet prop, not a lazily-mounted child, so rich per-item content (the 🔥) renders correctly in both the option row and the closed trigger from first render — same first-render guarantee Combobox gets from rendering its <Option> children once, hidden."
-	title="Select — custom option rendering"
->
-	<Select
-		getKey={(opt) => opt.value}
-		getLabel={(opt) => opt.label}
-		getValue={(opt) => opt.value}
-		items={priorityOptions}
-		placeholder="Pick a priority"
-		bind:value={plainTopic}
-	>
-		{#snippet renderOption(opt)}
-			{opt.value === 'high' ? '🔥 ' : ''}{opt.label}
-		{/snippet}
-	</Select>
+	<Select.Root bind:value={plainTopic}>
+		<Select.Placeholder selected>Pick a priority</Select.Placeholder>
+		{#each priorityOptions as opt (opt.value)}
+			<Select.Opt value={opt.value}>{opt.value === 'high' ? '🔥 ' : ''}{opt.label}</Select.Opt>
+		{/each}
+	</Select.Root>
 </ShowcaseSection>
 
 <style>

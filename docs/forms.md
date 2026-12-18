@@ -18,7 +18,12 @@ star and the field's issues; the primitive takes the remote-form field's `.as(..
 		<MobileInput {...f.mobile.as('text')} />
 	</Field>
 	<Field field={f.topic} label="Topic">
-		<Select {...f.topic.as('select')} items={topics} placeholder="Topic" />
+		<Select.Root {...f.topic.as('select')}>
+			<Select.Placeholder>Topic</Select.Placeholder>
+			{#each topics as topic (topic.id)}
+				<Select.Opt value={topic.id}>{topic.name}</Select.Opt>
+			{/each}
+		</Select.Root>
 	</Field>
 	<Button loading={isLoading(saveContact)} type="submit">Save</Button>
 </Form>
@@ -43,6 +48,18 @@ star and the field's issues; the primitive takes the remote-form field's `.as(..
 
 `group` renders a `<fieldset>` instead of a `<label>`, for controls holding several inputs or
 buttons (labels can't nest, and a click on a label would press the first button inside).
+
+## Select
+
+`Select` (`Select.Root`) is a native `<select>`, so mobile gets the OS picker and browser autofill works. Write the
+options as children, like `<option>`: `<Select.Opt value={id}>Label</Select.Opt>`, with `<Select.Placeholder>` first for the empty choice (add
+`selected` when nothing is bound, e.g. a standalone `bind:value`). A form field submits the
+selected value as a string; `bind:value` without a `name` gives the typed value (a number stays a
+number). Where the browser supports customizable select (Chromium 135+, Safari 27) the list is
+styled and a `Select.Opt` can hold rich content (an icon); elsewhere only its text shows.
+
+`Combobox` takes the same options (`Option`, also `Select.Opt`) and adds search and multiple choice, so changing one to the
+other is only the tag.
 
 ## Validation and re-auth
 
@@ -76,27 +93,3 @@ for filters, search boxes and controls that save on change through a `command()`
 `Button` defaults to `type="button"`. A submit button is `type="submit"` inside the `<form>`, with
 `loading={isLoading(form)}` for the spinner. A button outside the form submits it with the HTML
 `form` attribute (`form="form-id"`).
-
-## Validation timing
-
-`validateOn` on `Form`: `'submit'` (default) shows nothing until the first submit attempt, then
-re-checks on every change so issues clear as they are fixed. `'input'` validates from the first
-change. `'never'` checks only on submit and never on change, so a server message (a wrong PIN)
-stays while the user retypes; use it for inputs that submit themselves.
-
-## Reauth
-
-When the server asks the user to re-verify (kit's `Reauth.isRequired`), `Form` calls an `onReauth`
-handler and sends the form again if it resolves `true`. Set it once per app in the root layout
-instead of on every form:
-
-```svelte
-<script lang="ts">
-	import { setFormDefaults } from '@zeyolabs/ui/form';
-
-	setFormDefaults({ onReauth: () => reauthPrompt.ask() });
-</script>
-```
-
-A form's own `onReauth` prop overrides it. Without either, the rejection is an ordinary error and
-dev builds log a hint. Apps that never use `Reauth` need nothing.
