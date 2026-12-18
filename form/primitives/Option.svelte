@@ -6,10 +6,16 @@
 	import { Select } from 'bits-ui';
 	import { getContext } from 'svelte';
 
-	import { SELECT_FIELD_CONTEXT, type SelectFieldContext } from './select-field-context.js';
+	import {
+		NATIVE_SELECT_CONTEXT,
+		type NativeSelectContext,
+		SELECT_FIELD_CONTEXT,
+		type SelectFieldContext,
+	} from './select-field-context.js';
 
 	interface Props {
-		/** The visible option content — plain text or rich markup (e.g. an icon). */
+		/** The visible option content: plain text, or rich markup (an icon) where the browser or
+		 * Combobox can show it. */
 		children: Snippet;
 		disabled?: boolean;
 		/** Plain-text label for typeahead/accessibility. Defaults to `String(value)`. */
@@ -25,20 +31,23 @@
 	const key = String(value);
 	const resolvedLabel = $derived(label ?? key);
 
-	const ctx = getContext<SelectFieldContext>(SELECT_FIELD_CONTEXT);
+	const native = getContext<NativeSelectContext | undefined>(NATIVE_SELECT_CONTEXT);
+	const ctx = getContext<SelectFieldContext | undefined>(SELECT_FIELD_CONTEXT);
 	// Registers this option's rich content against its key so the parent `<Combobox>` can
 	// re-render the SAME snippet as the closed-trigger display when this option is selected —
 	// called synchronously at init (not inside `$effect`, which only runs post-mount and would
 	// flash the placeholder for one frame on first render). `<Option>` is a static declaration
 	// (like a native `<option>`) — this is a one-time snapshot, not meant to track later prop changes.
 	// svelte-ignore state_referenced_locally
-	ctx.register(key, { content, label: resolvedLabel, value });
+	if (!native) ctx?.register(key, { content, label: resolvedLabel, value });
 
-	const query = $derived(ctx.getQuery?.() ?? '');
+	const query = $derived(ctx?.getQuery?.() ?? '');
 	const visible = $derived(query.trim() === '' || fuzzySearch(query, resolvedLabel));
 </script>
 
-{#if visible && !ctx.registerOnly}
+{#if native}
+	<option {disabled} value={native.stringify ? key : value}>{@render content()}</option>
+{:else if ctx && visible && !ctx.registerOnly}
 	<Select.Item class="form-select-item" {disabled} label={resolvedLabel} value={key}>
 		{#snippet children({ selected })}
 			<span class="form-select-item-label">{@render content()}</span>

@@ -17,6 +17,7 @@
 	import { untrack } from 'svelte';
 
 	import DateRangeInput from './DateRangeInput.svelte';
+	import Option from './Option.svelte';
 	import Select from './Select.svelte';
 
 	interface Props {
@@ -92,15 +93,11 @@
 
 <div class="form-daterange-preset flex items-center gap-2">
 	<div class="min-w-40">
-		<Select
-			getKey={(i) => i.value}
-			getLabel={(i) => i.label}
-			getValue={(i) => i.value}
-			items={selectItems}
-			onchange={applyPreset}
-			placeholder="Date range"
-			bind:value={selected}
-		/>
+		<Select onchange={applyPreset} placeholder="Date range" bind:value={selected}>
+			{#each selectItems as item (item.value)}
+				<Option value={item.value}>{item.label}</Option>
+			{/each}
+		</Select>
 	</div>
 	{#if selected === 'custom'}
 		<DateRangeInput bind:startValue={customFrom} bind:endValue={customTo} />

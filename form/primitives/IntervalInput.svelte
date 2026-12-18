@@ -3,6 +3,7 @@
 
 	import { emitInput, onFormReset } from './emit';
 	import Input from './Input.svelte';
+	import Option from './Option.svelte';
 	import Select from './Select.svelte';
 
 	export type IntervalUnit = 'days' | 'hours' | 'minutes';
@@ -94,13 +95,11 @@
 		/>
 	</div>
 	<div class="min-w-0 flex-1">
-		<Select
-			{disabled}
-			getLabel={(u) => UNIT_LABELS[u]}
-			items={units}
-			placeholder="Unit…"
-			bind:value={unit}
-		/>
+		<Select {disabled} placeholder="Unit…" bind:value={unit}>
+			{#each units as u (u)}
+				<Option value={u}>{UNIT_LABELS[u]}</Option>
+			{/each}
+		</Select>
 	</div>
 </div>
 {#if name}

@@ -19,3 +19,11 @@ export type SelectFieldContext = {
 	registerOnly?: boolean;
 	unregister: (key: string) => void;
 };
+
+/** Set by a native `<Select>`: the `<Option>` then renders an `<option>` instead of a Combobox row. */
+export const NATIVE_SELECT_CONTEXT = Symbol('web-svelte:native-select');
+
+export type NativeSelectContext = {
+	/** A named (form-field) select compares and returns values as strings. */
+	readonly stringify: boolean;
+};

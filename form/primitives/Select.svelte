@@ -1,77 +1,60 @@
-<script generics="T, V extends number | string" lang="ts">
+<script generics="V extends number | string" lang="ts">
 	import type { Component, Snippet } from 'svelte';
+	import type { HTMLSelectAttributes } from 'svelte/elements';
 
-	import { untrack } from 'svelte';
+	import { setContext } from 'svelte';
 
-	import { onFormReset } from './emit';
+	import { NATIVE_SELECT_CONTEXT } from './select-field-context.js';
 
 	/**
-	 * A dropdown, rendered as a native `<select>` (the OS picker on mobile; a styled list with rich
-	 * options in browsers with customizable select). In a remote form spread the field:
-	 * `<Select {...f.as('select')} items={…} />` (the selected key is submitted); on its own use
-	 * `bind:value` or `onchange` (a typed value). For search use `Combobox`.
+	 * A dropdown rendered as a native `<select>`: the OS picker on mobile, browser autofill, and a
+	 * styled list with rich options where the browser supports customizable select. Write the
+	 * options as children, like `<option>`: `<Option value={id}>Label</Option>`. In a remote form
+	 * spread the field (`<Select {...f.as('select')}>`); on its own use `bind:value` (typed) or
+	 * `onchange`. For search or multiple choice use `Combobox`; it takes the same `<Option>`s.
+	 *
+	 * A named select is a form control: kit stores its field value as the DOM string, which Svelte's
+	 * `===` option matching never equates with a numeric option value (the select blanks out). So
+	 * named selects compare as strings and every `<Option>` value is stringified, letting callers
+	 * pass numeric ids directly. A selection is then read back as a string: use `name` for form
+	 * fields and `bind:value` without `name` for typed local state.
 	 */
-	interface Props {
-		'aria-invalid'?: 'false' | 'true' | boolean;
+	type Props = Omit<HTMLSelectAttributes, 'class' | 'multiple' | 'onchange' | 'size' | 'value'> & {
+		children: Snippet;
 		class?: string;
-		disabled?: boolean;
-		/** Unique key per item, and what a remote form submits. Defaults to `String(item)`. */
-		getKey?: (item: T) => number | string;
-		/** Display text, defaults to `String(item)`. Also the fallback where rich options aren't shown. */
-		getLabel?: (item: T) => string;
-		/** The typed value for `bind:value` and `onchange`. Defaults to the item itself. */
-		getValue?: (item: T) => V;
 		icon?: Component;
-		id?: string;
-		items: readonly T[];
-		/** Set by `f.as('select')`: the selected key is submitted under this name. */
-		name?: string;
 		/** Lets the user pick the placeholder again to clear the value. */
 		nullable?: boolean;
 		onchange?: (value: undefined | V) => void;
-		placeholder: string;
-		/** Rich per-item content for the option and the closed select. Shown where the browser supports a customizable select (`appearance: base-select`); elsewhere only the text. */
-		renderOption?: Snippet<[T]>;
-		/** A typed value, or the submitted key when spread from `f.as('select')`. */
-		value?: number | string;
-	}
+		placeholder?: string;
+		/** A typed value, or the submitted string when spread from `f.as('select')`. */
+		value?: undefined | V;
+	};
 
 	let {
-		'aria-invalid': ariaInvalid,
+		children: options,
 		class: className,
-		disabled,
-		getKey = (item: T) => String(item),
-		getLabel = (item: T) => String(item),
-		getValue = (item: T) => item as unknown as V,
 		icon: Icon,
-		id,
-		items,
-		name,
 		nullable = false,
 		onchange,
 		placeholder,
-		renderOption,
 		value = $bindable(),
+		...rest
 	}: Props = $props();
 
-	const key = (item: T) => String(getKey(item));
+	const stringify = $derived(rest.name !== undefined);
+	setContext(NATIVE_SELECT_CONTEXT, {
+		get stringify() {
+			return stringify;
+		},
+	});
 
-	// A typed value matches by `getValue`; a submitted key (from `f.as`) by `getKey`.
-	const selectedItem = $derived(
-		value === undefined || value === ''
-			? undefined
-			: (items.find((item) => getValue(item) === value) ??
-					items.find((item) => key(item) === String(value)))
-	);
-	const selectedKey = $derived(selectedItem === undefined ? '' : key(selectedItem));
+	// A named select holds the string; an unnamed one the typed value Svelte reads off the option.
+	const shown = $derived(value == null || !stringify ? value : String(value));
 
-	const initial = untrack(() => value);
-
-	function handleChange(event: Event & { currentTarget: HTMLSelectElement }) {
-		const item = items.find((i) => key(i) === event.currentTarget.value);
-		const typed = item === undefined ? undefined : getValue(item);
-		value = name ? (item === undefined ? '' : key(item)) : typed;
-		onchange?.(typed);
+	function set(next: unknown) {
+		value = next as V;
+		onchange?.(next as V);
 	}
 
 	const classes = $derived(
@@ -82,22 +65,13 @@
 </script>
 
 {#snippet control()}
-	<select
-		{id}
-		{name}
-		class={classes}
-		{@attach onFormReset(() => (value = initial))}
-		aria-invalid={ariaInvalid}
-		{disabled}
-		onchange={handleChange}
-		value={selectedKey}
-	>
-		<option disabled={!nullable} hidden={!nullable} value="">{placeholder}</option>
-		{#each items as item (key(item))}
-			<option value={key(item)}>
-				{#if renderOption}{@render renderOption(item)}{:else}{getLabel(item)}{/if}
+	<select {...rest} class={classes} bind:value={() => shown, set}>
+		{#if placeholder}
+			<option disabled={!nullable} hidden={!nullable} value={stringify ? '' : undefined}>
+				{placeholder}
 			</option>
-		{/each}
+		{/if}
+		{@render options()}
 	</select>
 {/snippet}
 
