@@ -93,3 +93,7 @@ for filters, search boxes and controls that save on change through a `command()`
 `Button` defaults to `type="button"`. A submit button is `type="submit"` inside the `<form>`, with
 `loading={isLoading(form)}` for the spinner. A button outside the form submits it with the HTML
 `form` attribute (`form="form-id"`).
+
+`variant="ghost"` has no border or fill until hover. `Button` text is weight 500, and text controls
+are 16px on touch screens so iOS does not zoom on focus. A hovered default button fills with
+`--primary-hover`, which defaults to a darkened `--primary`; set it when that looks muddy.
