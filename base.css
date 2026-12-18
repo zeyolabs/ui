@@ -26,11 +26,11 @@
 	}
 
 	a {
-		color: var(--primary);
+		color: var(--link);
 	}
 
 	a:hover {
-		color: var(--primary-strong);
+		color: var(--link-hover);
 	}
 }
 
