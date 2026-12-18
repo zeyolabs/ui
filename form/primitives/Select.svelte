@@ -9,7 +9,8 @@
 	/**
 	 * A dropdown rendered as a native `<select>`: the OS picker on mobile, browser autofill, and a
 	 * styled list with rich options where the browser supports customizable select. Write the
-	 * options as children, like `<option>`: `<Option value={id}>Label</Option>`. In a remote form
+	 * options as children, like `<option>`: `<Option value={id}>Label</Option>`, and the empty choice
+	 * as `<SelectPlaceholder>Choose</SelectPlaceholder>` first. In a remote form
 	 * spread the field (`<Select {...f.as('select')}>`); on its own use `bind:value` (typed) or
 	 * `onchange`. For search or multiple choice use `Combobox`; it takes the same `<Option>`s.
 	 *
@@ -23,10 +24,7 @@
 		children: Snippet;
 		class?: string;
 		icon?: Component;
-		/** Lets the user pick the placeholder again to clear the value. */
-		nullable?: boolean;
 		onchange?: (value: undefined | V) => void;
-		placeholder?: string;
 		/** A typed value, or the submitted string when spread from `f.as('select')`. */
 		value?: undefined | V;
 	};
@@ -35,9 +33,7 @@
 		children: options,
 		class: className,
 		icon: Icon,
-		nullable = false,
 		onchange,
-		placeholder,
 		value = $bindable(),
 		...rest
 	}: Props = $props();
@@ -66,11 +62,6 @@
 
 {#snippet control()}
 	<select {...rest} class={classes} bind:value={() => shown, set}>
-		{#if placeholder}
-			<option disabled={!nullable} hidden={!nullable} value={stringify ? '' : undefined}>
-				{placeholder}
-			</option>
-		{/if}
 		{@render options()}
 	</select>
 {/snippet}

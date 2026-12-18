@@ -15,6 +15,7 @@
 		Radio,
 		SearchBar,
 		Select,
+		SelectPlaceholder,
 		Switch,
 		TextArea,
 	} from '@zeyolabs/ui/form';
@@ -88,7 +89,8 @@
     <MobileInput {...f.mobile.as('text')} />
   </Field>
   <Field field={f.topic} label="Topic">
-    <Select {...f.topic.as('select')} placeholder="Topic">
+    <Select {...f.topic.as('select')}>
+      <SelectPlaceholder>Topic</SelectPlaceholder>
       {#each topicOptions as opt}<Option value={opt.value}>{opt.label}</Option>{/each}
     </Select>
   </Field>
@@ -114,7 +116,8 @@
 			<MobileInput {...f.mobile.as('text')} />
 		</Field>
 		<Field field={f.topic} label="Topic">
-			<Select {...f.topic.as('select')} placeholder="Topic">
+			<Select {...f.topic.as('select')}>
+				<SelectPlaceholder>Topic</SelectPlaceholder>
 				{#each topicOptions as opt (opt.value)}
 					<Option value={opt.value}>{opt.label}</Option>
 				{/each}

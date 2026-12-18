@@ -19,6 +19,7 @@
 	import DateRangeInput from './DateRangeInput.svelte';
 	import Option from './Option.svelte';
 	import Select from './Select.svelte';
+	import SelectPlaceholder from './SelectPlaceholder.svelte';
 
 	interface Props {
 		/** Preset selected on mount, and used as the fallback if a custom range is invalid.
@@ -93,7 +94,8 @@
 
 <div class="form-daterange-preset flex items-center gap-2">
 	<div class="min-w-40">
-		<Select onchange={applyPreset} placeholder="Date range" bind:value={selected}>
+		<Select onchange={applyPreset} bind:value={selected}>
+			<SelectPlaceholder selected>Date range</SelectPlaceholder>
 			{#each selectItems as item (item.value)}
 				<Option value={item.value}>{item.label}</Option>
 			{/each}

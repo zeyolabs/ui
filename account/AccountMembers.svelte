@@ -15,6 +15,7 @@
 	import Input from '../form/primitives/Input.svelte';
 	import Option from '../form/primitives/Option.svelte';
 	import Select from '../form/primitives/Select.svelte';
+	import SelectPlaceholder from '../form/primitives/SelectPlaceholder.svelte';
 	import SkeletonText from '../skeleton/SkeletonText.svelte';
 	import Span from '../text/Span.svelte';
 	import Title from '../text/Title.svelte';
@@ -124,7 +125,8 @@
 					/>
 				</Field>
 				<Field field={api.invite.fields.policy} label="Policy">
-					<Select {...api.invite.fields.policy.as('select')} placeholder="Choose a policy">
+					<Select {...api.invite.fields.policy.as('select')}>
+						<SelectPlaceholder>Choose a policy</SelectPlaceholder>
 						{#each assignable as p (p.key)}
 							<Option value={p.key}>{p.name}</Option>
 						{/each}

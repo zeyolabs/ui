@@ -5,6 +5,7 @@
 	import Input from './Input.svelte';
 	import Option from './Option.svelte';
 	import Select from './Select.svelte';
+	import SelectPlaceholder from './SelectPlaceholder.svelte';
 
 	export type IntervalUnit = 'days' | 'hours' | 'minutes';
 
@@ -95,7 +96,8 @@
 		/>
 	</div>
 	<div class="min-w-0 flex-1">
-		<Select {disabled} placeholder="Unit…" bind:value={unit}>
+		<Select {disabled} bind:value={unit}>
+			<SelectPlaceholder>Unit…</SelectPlaceholder>
 			{#each units as u (u)}
 				<Option value={u}>{UNIT_LABELS[u]}</Option>
 			{/each}

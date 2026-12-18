@@ -10,6 +10,7 @@
 		isLoading,
 		Option,
 		Select,
+		SelectPlaceholder,
 	} from '@zeyolabs/ui/form';
 	import PageHero from '@zeyolabs/ui/page-hero/PageHero.svelte';
 	import SkeletonButton from '@zeyolabs/ui/skeleton/SkeletonButton.svelte';
@@ -211,7 +212,8 @@
     </Combobox>
   </Field>
   <Field field={f.priority} label="Priority">
-    <Select {...f.priority.as('select')} placeholder="Priority">
+    <Select {...f.priority.as('select')}>
+      <SelectPlaceholder>Priority</SelectPlaceholder>
       {#each priorityOptions as opt}<Option value={opt.value}>{opt.label}</Option>{/each}
     </Select>
   </Field>
@@ -236,7 +238,8 @@
 			</Combobox>
 		</Field>
 		<Field field={cf.priority} label="Priority">
-			<Select {...cf.priority.as('select')} placeholder="Priority">
+			<Select {...cf.priority.as('select')}>
+				<SelectPlaceholder>Priority</SelectPlaceholder>
 				{#each priorityOptions as opt (opt.value)}
 					<Option value={opt.value}>{opt.label}</Option>
 				{/each}
@@ -247,7 +250,8 @@
 </ShowcaseSection>
 
 <ShowcaseSection
-	code={`<Select placeholder="Pick a priority" bind:value={plainTopic}>
+	code={`<Select bind:value={plainTopic}>
+  <SelectPlaceholder selected>Pick a priority</SelectPlaceholder>
   {#each priorityOptions as opt (opt.value)}
     <Option value={opt.value}>{opt.value === 'high' ? '🔥 ' : ''}{opt.label}</Option>
   {/each}
@@ -255,7 +259,8 @@
 	description="The non-searchable option: standalone here with bind:value, and form-bound with the .as('select') spread (see above). Options are plain <Option> children, the same ones Combobox takes. Where the browser supports customizable select the 🔥 shows in the list and the closed select; elsewhere only the text."
 	title="Select — rich options"
 >
-	<Select placeholder="Pick a priority" bind:value={plainTopic}>
+	<Select bind:value={plainTopic}>
+		<SelectPlaceholder selected>Pick a priority</SelectPlaceholder>
 		{#each priorityOptions as opt (opt.value)}
 			<Option value={opt.value}>{opt.value === 'high' ? '🔥 ' : ''}{opt.label}</Option>
 		{/each}
