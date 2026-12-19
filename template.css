@@ -337,7 +337,7 @@
 	padding: 0 12px;
 	font-family: inherit;
 	font-size: 13px;
-	font-weight: 400;
+	font-weight: 500;
 	border-radius: var(--radius-md);
 	border: 1px solid var(--bd);
 	cursor: pointer;
@@ -395,7 +395,7 @@
 }
 
 .btn.default:hover:not(:disabled) {
-	background: color-mix(in srgb, var(--primary) 82%, #000);
+	background: var(--primary-hover);
 }
 
 .btn.secondary {
@@ -421,15 +421,14 @@
 }
 
 .btn.ghost {
-	background: var(--bg);
+	background: transparent;
 	color: var(--txs);
-	border-color: var(--bd);
+	border-color: transparent;
 }
 
 .btn.ghost:hover:not(:disabled) {
 	background: var(--sf);
 	color: var(--tx);
-	border-color: var(--tx);
 }
 
 .btn.ghost-destructive {
@@ -1467,5 +1466,15 @@
 	.form-native-select option:disabled {
 		color: var(--txt);
 		cursor: not-allowed;
+	}
+}
+
+/* iOS Safari zooms the page when a text field under 16px gets focus. Touch devices get 16px
+   in every text-entry control, so the page never zooms on tap. */
+@media (pointer: coarse) {
+	.form-input,
+	.form-input.sm,
+	.form-combobox-search-input {
+		font-size: 16px;
 	}
 }

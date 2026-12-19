@@ -21,11 +21,13 @@
 	--tertiary: #faf7f0;
 
 	/* The one accent: button fill, focus. --primary-foreground is the text on a --primary fill
-	   and must keep AA contrast against it. --primary-strong is the accent used as text or an
-	   outline on the page background (active sidebar icon, gallery outline) and must keep AA
-	   contrast against --bg. */
+	   and must keep AA contrast against it. --primary-hover is the fill of a hovered default
+	   button; a brand that goes muddy when mixed with black overrides it. --primary-strong is the
+	   accent used as text or an outline on the page background (active sidebar icon, gallery
+	   outline) and must keep AA contrast against --bg. */
 	--primary: #2563eb;
 	--primary-foreground: #ffffff;
+	--primary-hover: color-mix(in srgb, var(--primary) 82%, #000);
 	--primary-strong: #1d4ed8;
 	--primary-soft: #dbeafe;
 
