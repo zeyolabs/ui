@@ -503,79 +503,106 @@
 
 /* ─── File field ───────────────────────────────────────────────────────────── */
 
+/* One native input. Its button is the only part of it CSS can reach (::file-selector-button);
+   the "No file chosen" / "3 files" text is the browser's own, styled through the input. */
+.form-file {
+	position: relative;
+}
+
 .form-file-input {
-	position: absolute;
-	width: 1px;
-	height: 1px;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--tx);
+}
+
+.form-file-input::file-selector-button {
+	height: var(--control-h);
+	margin-right: 12px;
+	padding: 0 14px;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--tx);
+	background: var(--bg);
+	border: 1px solid var(--bd);
+	border-radius: var(--radius-md);
+	cursor: pointer;
+	transition:
+		background 0.12s ease,
+		border-color 0.12s ease;
+}
+
+.form-file-input:hover::file-selector-button {
+	background: var(--sf);
+	border-color: var(--tx);
+}
+
+.form-file-input:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.form-file-input:disabled::file-selector-button {
+	cursor: not-allowed;
+}
+
+/* The button fills the width as the dashed box; its own word is hidden (font-size 0) and the
+   icon and text are drawn over it by the wrapper, ignoring pointer events so clicks and drops
+   still reach the button. */
+.form-file--dropzone .form-file-input {
+	display: block;
+	width: 100%;
 	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	white-space: nowrap;
+	font-size: 14px;
+	background: none;
 	border: 0;
 }
 
-.form-file-button-row {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-}
-
-.form-file-button-icon {
-	width: 14px;
-	height: 14px;
-}
-
-.form-file-name {
-	font-size: 13px;
-	color: var(--txs);
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.form-file-dropzone {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 6px;
-	padding: 20px 16px;
-	background: var(--bg);
+.form-file--dropzone .form-file-input::file-selector-button {
+	display: block;
+	width: 100%;
+	height: 120px;
+	margin: 0 0 8px;
+	padding: 0;
+	font-size: 0;
 	border: 2px dashed var(--txs);
 	border-radius: var(--radius);
-	cursor: pointer;
-	outline: none;
-	transition:
-		border-color 0.12s ease,
-		background 0.12s ease;
 }
 
-.form-file-dropzone:hover,
-.form-file-dropzone:focus-visible {
+.form-file--dropzone .form-file-input:hover::file-selector-button,
+.form-file--dropzone .form-file-input:focus-visible::file-selector-button {
 	border-color: var(--tx);
 }
 
-.form-file-dropzone--over {
-	border-color: var(--tx);
-	background: var(--sf);
-}
-
-.form-file-dropzone--disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
+.form-file--dropzone::before {
+	content: '';
+	position: absolute;
+	top: 30px;
+	left: 50%;
+	width: 22px;
+	height: 22px;
+	background: var(--txs);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='17 8 12 3 7 8'/%3E%3Cline x1='12' x2='12' y1='3' y2='15'/%3E%3C/svg%3E")
+		center / contain no-repeat;
+	transform: translateX(-50%);
 	pointer-events: none;
 }
 
-.form-file-dropzone-icon {
-	width: 22px;
-	height: 22px;
-	color: var(--txs);
-}
-
-.form-file-dropzone-text {
+.form-file--dropzone::after {
+	content: attr(data-label);
+	position: absolute;
+	top: 66px;
+	right: 0;
+	left: 0;
 	font-size: 13px;
 	color: var(--txs);
+	text-align: center;
+	pointer-events: none;
+}
+
+.form-file--dropzone:has(.form-file-input:disabled) {
+	opacity: 0.5;
 }
 
 /* ─── Tab ────────────────────────────────────────────────────────────────────── */

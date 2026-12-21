@@ -261,14 +261,14 @@ const filtered = $derived(
 </ShowcaseSection>
 
 <ShowcaseSection
-	code={`<FileInput onSelect={(files) => console.log(files)} variant="button" />
-<FileInput onSelect={(files) => console.log(files)} variant="dropzone" />`}
+	code={`<FileInput variant="button" />
+<FileInput variant="dropzone" />`}
 	description="Not wired to a form — reads the file for client-side use (preview, direct upload to R2, …) instead of submitting through FormData."
 	title="FileInput"
 >
 	<div class="filepicker-demo">
-		<FileInput onSelect={() => {}} variant="button" />
-		<FileInput onSelect={() => {}} variant="dropzone" />
+		<FileInput variant="button" />
+		<FileInput variant="dropzone" />
 	</div>
 </ShowcaseSection>
 
