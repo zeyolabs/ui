@@ -47,6 +47,18 @@
 		onSelect?.(files);
 	}
 
+	// A form reset clears the input itself; clear the label to match.
+	$effect(() => {
+		const form = input?.form;
+		if (!form) return;
+		const onReset = () => {
+			files = [];
+			onSelect?.([]);
+		};
+		form.addEventListener('reset', onReset);
+		return () => form.removeEventListener('reset', onReset);
+	});
+
 	function open() {
 		if (!disabled) input?.click();
 	}
