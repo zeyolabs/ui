@@ -383,8 +383,8 @@
 		</ComponentTile>
 		<ComponentTile name="FileInput" href={forms('FileInput')}>
 			<div class="w-full max-w-48 stack-xs">
-				<FileInput onSelect={() => {}} variant="button">Attachment</FileInput>
-				<FileInput onSelect={() => {}} variant="dropzone">Attachment</FileInput>
+				<FileInput onSelect={() => {}} variant="button" />
+				<FileInput onSelect={() => {}} variant="dropzone" />
 			</div>
 		</ComponentTile>
 		<ComponentTile name="Combobox" href={combobox('Single-select, searchable')}>
